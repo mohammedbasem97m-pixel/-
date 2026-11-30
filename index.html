@@ -1,0 +1,4051 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>محمد بسام | ابدأ في تصميمك الاحترافي</title>
+
+  <style>
+    /* ==========================================================================
+       1. FONT, ANIMATED LIGHT YELLOW BORDER PROPERTY & THEME TOKENS
+       ========================================================================== */
+    @font-face {
+      font-family: 'Al Mohanad Extra Bold';
+      src: local('Al Mohanad Extra Bold'),
+           local('Al-Mohanad Extra Bold'),
+           local('AlMohanad-ExtraBold'),
+           local('Al Mohanad'),
+           local('Al-Mohanad');
+      font-weight: 800;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @property --frame-angle {
+      syntax: '<angle>';
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    @keyframes spinYellowFrame {
+      0% { --frame-angle: 0deg; }
+      100% { --frame-angle: 360deg; }
+    }
+
+    @keyframes pulseYellowGlow {
+      0%, 100% {
+        box-shadow: 0 0 18px rgba(254, 240, 138, 0.55), 0 14px 35px -8px rgba(181, 137, 28, 0.18);
+      }
+      50% {
+        box-shadow: 0 0 32px rgba(255, 245, 157, 0.9), 0 18px 42px -8px rgba(212, 175, 55, 0.28);
+      }
+    }
+
+    :root {
+      --gold: #D4AF37;
+      --gold-light: #F5C748;
+      --gold-dark: #B5891C;
+      --gold-deep: #8E6810;
+      --apricot: #FDD5B1;
+      --apricot-soft: #FFF5EB;
+      --apricot-warm: #FBC28E;
+      --light-yellow: #FFF59D;
+      --light-yellow-bright: #FEF08A;
+      --light-yellow-soft: #FFF9C4;
+
+      /* Light Mode */
+      --bg-page: linear-gradient(160deg, #FFF5EB 0%, #FFF9F3 45%, #FDD5B1 140%);
+      --bg-card: rgba(255, 255, 255, 0.97);
+      --bg-card-solid: #FFFFFF;
+      --bg-input: #FFF8F0;
+      --bg-subtle: #FFF1E2;
+      --text-main: #3B2814;
+      --text-secondary: #684925;
+      --text-muted: #937049;
+      --border-color: rgba(212, 175, 55, 0.42);
+      --border-strong: #D4AF37;
+      --shadow-card: 0 14px 35px -8px rgba(181, 137, 28, 0.16);
+      --shadow-hover: 0 22px 45px -10px rgba(212, 175, 55, 0.28);
+      --modal-backdrop: rgba(26, 18, 10, 0.58);
+      --danger-color: #DC2626;
+      --danger-bg: rgba(220, 38, 38, 0.1);
+    }
+
+    html.dark {
+      /* Dark Mode */
+      --bg-page: radial-gradient(circle at top center, #22180F 0%, #110D09 55%, #0B0805 100%);
+      --bg-card: rgba(26, 19, 13, 0.97);
+      --bg-card-solid: #1A130D;
+      --bg-input: #110D09;
+      --bg-subtle: #261C13;
+      --text-main: #FFF5EB;
+      --text-secondary: #FDD5B1;
+      --text-muted: #C4A480;
+      --border-color: rgba(245, 199, 72, 0.35);
+      --border-strong: #F5C748;
+      --shadow-card: 0 16px 40px -8px rgba(0, 0, 0, 0.65), 0 0 24px rgba(212, 175, 55, 0.08);
+      --shadow-hover: 0 22px 48px -8px rgba(0, 0, 0, 0.8), 0 0 32px rgba(245, 199, 72, 0.2);
+      --modal-backdrop: rgba(8, 6, 4, 0.78);
+      --danger-color: #F87171;
+      --danger-bg: rgba(248, 113, 113, 0.14);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Al Mohanad Extra Bold', 'Al-Mohanad Extra Bold', 'Al Mohanad', 'Segoe UI', Tahoma, Arial, sans-serif;
+      font-weight: 800;
+    }
+
+    html, body {
+      min-height: 100vh;
+      background: var(--bg-page);
+      color: var(--text-main);
+      transition: background 0.35s ease, color 0.3s ease;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      outline: none;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-subtle); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 999px; }
+
+    /* Ambient Soft Orbs */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(95px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.55;
+    }
+    .orb-1 { width: 340px; height: 340px; background: rgba(253, 213, 177, 0.75); top: -80px; right: 12%; }
+    .orb-2 { width: 400px; height: 400px; background: rgba(212, 175, 55, 0.25); top: 260px; left: -90px; }
+    html.dark .orb-1 { background: rgba(212, 175, 55, 0.16); }
+    html.dark .orb-2 { background: rgba(253, 213, 177, 0.1); }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 clamp(14px, 3.2vw, 28px);
+    }
+
+    /* ==========================================================================
+       ANIMATED LIGHT YELLOW FRAME (برواز متحرك باللون الأصفر الفاتح)
+       ========================================================================== */
+    .animated-yellow-frame {
+      position: relative;
+      border: 3.5px solid transparent !important;
+      background:
+        linear-gradient(var(--bg-card-solid), var(--bg-card-solid)) padding-box,
+        conic-gradient(
+          from var(--frame-angle),
+          #FFF9C4 0deg,
+          #FFF176 45deg,
+          #FEF08A 90deg,
+          rgba(253, 213, 177, 0.45) 140deg,
+          #FFF59D 195deg,
+          #FFF176 250deg,
+          rgba(212, 175, 55, 0.4) 305deg,
+          #FFF9C4 360deg
+        ) border-box !important;
+      animation: spinYellowFrame 4.2s linear infinite, pulseYellowGlow 3.2s ease-in-out infinite;
+    }
+
+    html.dark .animated-yellow-frame {
+      background:
+        linear-gradient(var(--bg-card-solid), var(--bg-card-solid)) padding-box,
+        conic-gradient(
+          from var(--frame-angle),
+          #FFF9C4 0deg,
+          #FFF176 50deg,
+          #FEF08A 100deg,
+          rgba(212, 175, 55, 0.28) 155deg,
+          #FFF59D 210deg,
+          #FFF176 265deg,
+          rgba(253, 213, 177, 0.28) 315deg,
+          #FFF9C4 360deg
+        ) border-box !important;
+    }
+
+    .animated-yellow-frame::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: inherit;
+      padding: 4px;
+      background: conic-gradient(
+        from var(--frame-angle),
+        transparent 0deg,
+        rgba(255, 245, 157, 0.85) 55deg,
+        transparent 125deg,
+        transparent 180deg,
+        rgba(254, 240, 138, 0.85) 235deg,
+        transparent 305deg,
+        transparent 360deg
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      filter: blur(6px);
+      pointer-events: none;
+      animation: spinYellowFrame 4.2s linear infinite;
+      z-index: 2;
+    }
+
+    /* ==========================================================================
+       2. TOP BAR (CLEAN FOR VISITORS - THEME & LANGUAGE BUTTONS ONLY)
+       ========================================================================== */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      padding-top: clamp(14px, 2.5vw, 22px);
+      padding-bottom: 6px;
+    }
+
+    .theme-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: clamp(8px, 1.5vw, 10px) clamp(14px, 2.2vw, 18px);
+      border-radius: 16px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-color);
+      color: var(--gold-deep);
+      box-shadow: var(--shadow-card);
+      font-size: clamp(0.84rem, 1.4vw, 0.92rem);
+      transition: transform 0.2s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    html.dark .theme-toggle-btn { color: var(--gold-light); }
+    .theme-toggle-btn:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+    .theme-toggle-btn:active { transform: scale(0.96); }
+    .theme-toggle-btn svg { width: 19px; height: 19px; flex-shrink: 0; }
+
+    /* Compact Crescent Moon Theme Toggle Button */
+    .crescent-toggle-btn {
+      width: clamp(38px, 5vw, 44px);
+      height: clamp(38px, 5vw, 44px);
+      padding: 0;
+      justify-content: center;
+      border-radius: 15px;
+    }
+    .crescent-toggle-btn svg {
+      width: 20px;
+      height: 20px;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.35s ease;
+    }
+    html.dark .crescent-toggle-btn svg {
+      transform: rotate(-18deg) scale(1.06);
+      filter: drop-shadow(0 0 8px rgba(245, 199, 72, 0.7));
+    }
+
+    /* Owner Control Strip (Hidden Completely in Visitor Mode) */
+    .owner-admin-strip {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .owner-active-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: clamp(7px, 1.4vw, 9px) clamp(12px, 2vw, 15px);
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(253, 213, 177, 0.3));
+      border: 1.5px solid var(--border-strong);
+      color: var(--gold-deep);
+      font-size: clamp(0.8rem, 1.35vw, 0.88rem);
+    }
+    html.dark .owner-active-badge { color: var(--gold-light); }
+
+    .owner-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #16A34A;
+      box-shadow: 0 0 8px rgba(22, 163, 74, 0.75);
+    }
+
+    body:not(.owner-mode) .owner-only {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       3. HERO HEADER (اسم محمد بسام / Mohammed Bassam بحركة الكتابة بالقلم)
+       ========================================================================== */
+    @keyframes floatHero {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes goldGradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes penWiggle {
+      0%, 100% { transform: rotate(-10deg) scale(1); }
+      50% { transform: rotate(-2deg) scale(1.06); }
+    }
+
+    .hero-section {
+      text-align: center;
+      padding: clamp(10px, 2.2vw, 20px) 8px clamp(22px, 3.8vw, 32px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-pen-stage {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 100%;
+      padding: 6px clamp(16px, 3.5vw, 28px);
+      animation: floatHero 4.6s ease-in-out infinite;
+      user-select: none;
+      cursor: default;
+    }
+
+    .hero-pen-box {
+      position: relative;
+      display: inline-block;
+      max-width: 100%;
+    }
+
+    .pen-clip-wrapper {
+      display: inline-block;
+      overflow: hidden;
+      clip-path: inset(0 0 0 100%);
+    }
+
+    .hero-name-text {
+      display: inline-block;
+      white-space: nowrap;
+      font-size: clamp(1.9rem, 5.8vw, 3.7rem);
+      line-height: 1.25;
+      padding: 4px 6px;
+      background: linear-gradient(120deg, #9E7314, #D4AF37, #E59858, #D4AF37, #B5891C);
+      background-size: 240% 240%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: goldGradientFlow 5.5s ease infinite;
+      filter: drop-shadow(0 6px 16px rgba(212, 175, 55, 0.28));
+    }
+
+    html.dark .hero-name-text {
+      background: linear-gradient(120deg, #F5C748, #FDD5B1, #D4AF37, #FFF5EB, #F5C748);
+      background-size: 240% 240%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 22px rgba(245, 199, 72, 0.42));
+    }
+
+    .pen-nib-cursor {
+      position: absolute;
+      top: 50%;
+      right: 0%;
+      transform: translate(50%, -52%);
+      z-index: 10;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.85));
+      transition: opacity 0.2s ease;
+    }
+
+    html[dir="ltr"] .pen-nib-cursor {
+      right: auto;
+      left: 0%;
+      transform: translate(-50%, -52%);
+    }
+
+    .pen-nib-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: penWiggle 0.45s ease-in-out infinite;
+    }
+
+    .pen-ink-dot {
+      width: clamp(7px, 1.2vw, 9px);
+      height: clamp(7px, 1.2vw, 9px);
+      border-radius: 50%;
+      background: #F5C748;
+      box-shadow: 0 0 9px #D4AF37;
+    }
+
+    .pen-svg {
+      width: clamp(24px, 3.8vw, 32px);
+      height: clamp(24px, 3.8vw, 32px);
+      color: var(--gold);
+      margin-top: -3px;
+    }
+    html.dark .pen-svg { color: var(--gold-light); }
+
+    .hero-subtitle {
+      margin-top: 8px;
+      font-size: clamp(1.05rem, 2.4vw, 1.55rem);
+      color: var(--text-secondary);
+      letter-spacing: 0.2px;
+    }
+
+    .hero-divider {
+      margin-top: clamp(12px, 2vw, 18px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .hero-divider .dot-gold { width: 9px; height: 9px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px rgba(212, 175, 55, 0.5); }
+    .hero-divider .bar-gold { width: clamp(75px, 14vw, 105px); height: 5px; border-radius: 999px; background: linear-gradient(90deg, var(--gold-light), var(--gold), var(--apricot)); }
+    .hero-divider .dot-apricot { width: 9px; height: 9px; border-radius: 50%; background: var(--apricot); border: 1.5px solid var(--gold); }
+
+    /* ==========================================================================
+       4. 3D FOLDERS (مجلد الحفظ + مجلد الصور + المجلدات الفرعية بدون أي نص على الغلاف)
+       ========================================================================== */
+    .master-folder-section {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: stretch;
+      gap: clamp(16px, 3.2vw, 30px);
+      padding: 10px 0 clamp(24px, 3.8vw, 36px);
+    }
+
+    .master-folder-card {
+      flex: 1 1 280px;
+      width: 100%;
+      max-width: clamp(295px, 44vw, 365px);
+      border-radius: 28px;
+      padding: clamp(32px, 4.5vw, 42px) clamp(16px, 3vw, 24px) clamp(18px, 2.8vw, 24px);
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      user-select: none;
+    }
+    .master-folder-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .master-folder-card.photos-theme {
+      --folder-back: #A8652B;
+      --folder-front-light: #FFF5EB;
+      --folder-front-dark: #FBC28E;
+      --folder-shadow: rgba(251, 194, 142, 0.42);
+    }
+
+    .folder-stage {
+      perspective: 1100px;
+      margin: 0 auto 20px;
+    }
+    .master-folder-card .folder-stage {
+      transform: scale(1.12);
+      margin-bottom: 24px;
+    }
+
+    .folder-3d-wrapper {
+      position: relative;
+      width: 148px;
+      height: 108px;
+      margin: 0 auto;
+      transform-style: preserve-3d;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .folder-card-hover:hover .folder-3d-wrapper {
+      transform: translateY(-4px) scale(1.03);
+    }
+
+    .folder-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px 14px 16px 16px;
+      background: var(--folder-back, #9E6E1E);
+      box-shadow: 0 10px 24px -6px var(--folder-shadow, rgba(212, 175, 55, 0.38));
+    }
+
+    .folder-tab {
+      position: absolute;
+      top: -11px;
+      right: 0;
+      width: 60px;
+      height: 17px;
+      background: var(--folder-back, #9E6E1E);
+      border-radius: 10px 10px 0 0;
+      clip-path: polygon(16% 0%, 100% 0%, 100% 100%, 0% 100%);
+    }
+
+    html[dir="ltr"] .folder-tab {
+      right: auto;
+      left: 0;
+      clip-path: polygon(0% 0%, 84% 0%, 100% 100%, 0% 100%);
+    }
+
+    .folder-paper {
+      position: absolute;
+      left: 13px;
+      right: 13px;
+      bottom: 9px;
+      height: 80px;
+      border-radius: 10px;
+      background: #FFF5EB;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      box-shadow: 0 2px 8px rgba(212, 175, 55, 0.18);
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+      display: flex;
+      flex-direction: column;
+      padding: 9px 11px;
+      gap: 6px;
+    }
+    html.dark .folder-paper {
+      background: #241A12;
+      border-color: rgba(245, 199, 72, 0.35);
+    }
+
+    .folder-paper-1 {
+      z-index: 2;
+      background: linear-gradient(180deg, #FFF5EB 0%, #FDD5B1 100%);
+    }
+    html.dark .folder-paper-1 {
+      background: linear-gradient(180deg, #2D2117 0%, #1C140E 100%);
+    }
+
+    .folder-paper-2 {
+      z-index: 3;
+      transform: translateY(2px);
+    }
+
+    .paper-line {
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.45);
+    }
+    .paper-line.short { width: 52%; background: var(--apricot); }
+    .paper-line.med { width: 76%; }
+    .paper-line.full { width: 100%; background: rgba(253, 213, 177, 0.85); }
+
+    .folder-card-hover:hover .folder-paper-1 {
+      transform: translateY(-25px) rotate(-5deg) translateX(-5px);
+    }
+    .folder-card-hover:hover .folder-paper-2 {
+      transform: translateY(-33px) rotate(4deg) translateX(5px);
+    }
+
+    .folder-front {
+      position: absolute;
+      inset: 0;
+      top: 10px;
+      z-index: 10;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--folder-front-light, #FDD5B1) 0%, var(--folder-front-dark, #D4AF37) 100%);
+      transform-origin: bottom center;
+      transition: transform 0.48s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.55), 0 8px 20px -4px var(--folder-shadow, rgba(212, 175, 55, 0.38));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 11px 13px;
+      overflow: hidden;
+    }
+
+    .folder-front::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(135deg, rgba(255, 245, 235, 0.35) 0%, rgba(253, 213, 177, 0.1) 42%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .folder-card-hover:hover .folder-front {
+      transform: rotateX(-34deg) skewX(-2deg);
+    }
+
+    .folder-front-top,
+    .folder-front-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .folder-decor-bar {
+      width: 28px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 245, 235, 0.72);
+    }
+    .photos-theme .folder-decor-bar {
+      background: rgba(59, 40, 20, 0.32);
+    }
+
+    .master-title {
+      font-size: clamp(1.32rem, 3vw, 1.65rem);
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .master-count-pill {
+      display: inline-block;
+      padding: 3px 12px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--gold-dark);
+      font-size: clamp(0.78rem, 1.5vw, 0.85rem);
+      margin-bottom: 8px;
+    }
+    html.dark .master-count-pill { color: var(--gold-light); }
+
+    .master-desc {
+      font-size: clamp(0.82rem, 1.7vw, 0.9rem);
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .master-footer-cta {
+      padding-top: 12px;
+      border-top: 1.5px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--gold-dark);
+      font-size: clamp(0.84rem, 1.7vw, 0.94rem);
+    }
+    html.dark .master-footer-cta { color: var(--gold-light); }
+
+    html[dir="ltr"] .dir-flip-icon {
+      transform: scaleX(-1);
+    }
+
+    /* Inside Master Folder & Inside Photos Views */
+    .inside-master-section {
+      padding: 8px 0 24px;
+    }
+
+    .breadcrumb-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 15px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-color);
+      color: var(--gold-dark);
+      font-size: clamp(0.84rem, 1.6vw, 0.92rem);
+      box-shadow: var(--shadow-card);
+      transition: all 0.25s ease;
+    }
+    html.dark .btn-back { color: var(--gold-light); }
+    .btn-back:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+
+    .breadcrumb-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 15px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      font-size: clamp(0.8rem, 1.5vw, 0.88rem);
+    }
+
+    .toolbar-box {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-color);
+      border-radius: 22px;
+      padding: clamp(12px, 2.2vw, 16px) clamp(14px, 2.5vw, 20px);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .btn-primary-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #D4AF37 0%, #F5C748 55%, #FDD5B1 100%);
+      color: #241708;
+      font-size: clamp(0.88rem, 1.6vw, 0.96rem);
+      box-shadow: 0 8px 22px -4px rgba(212, 175, 55, 0.42);
+      transition: transform 0.2s ease, box-shadow 0.25s ease;
+    }
+    .btn-primary-gold:hover { transform: translateY(-2px); box-shadow: 0 12px 28px -4px rgba(212, 175, 55, 0.55); }
+    .btn-primary-gold:active { transform: scale(0.97); }
+
+    .search-wrapper {
+      position: relative;
+      flex: 1;
+      min-width: 210px;
+      max-width: 100%;
+    }
+    .search-input {
+      width: 100%;
+      padding: 11px 40px 11px 38px;
+      border-radius: 15px;
+      background: var(--bg-input);
+      border: 1.5px solid var(--border-color);
+      color: var(--text-main);
+      font-size: clamp(0.86rem, 1.5vw, 0.92rem);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    html[dir="ltr"] .search-input {
+      padding: 11px 38px 11px 40px;
+    }
+    .search-input:focus {
+      border-color: var(--border-strong);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.16);
+    }
+    .search-icon {
+      position: absolute;
+      right: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      color: var(--gold);
+      pointer-events: none;
+    }
+    html[dir="ltr"] .search-icon {
+      right: auto;
+      left: 13px;
+    }
+    .search-clear-btn {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-subtle);
+      color: var(--gold-dark);
+      border: 1px solid var(--border-color);
+      font-size: 0.78rem;
+      transition: all 0.2s ease;
+    }
+    html[dir="ltr"] .search-clear-btn {
+      left: auto;
+      right: 10px;
+    }
+    html.dark .search-clear-btn { color: var(--gold-light); }
+    .search-clear-btn:hover { background: var(--gold); color: #241708; }
+
+    .folders-grid,
+    .photos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: clamp(14px, 2.5vw, 22px);
+    }
+
+    .sub-folder-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-color);
+      border-radius: 24px;
+      padding: clamp(26px, 3.5vw, 32px) 16px 18px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      user-select: none;
+    }
+    .sub-folder-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .sub-folder-title {
+      font-size: clamp(1rem, 1.8vw, 1.1rem);
+      color: var(--text-main);
+      margin-bottom: 5px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .sub-folder-desc {
+      font-size: clamp(0.78rem, 1.4vw, 0.84rem);
+      color: var(--text-muted);
+      min-height: 1.3em;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .sub-folder-footer {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--gold-dark);
+    }
+    html.dark .sub-folder-footer { color: var(--gold-light); }
+
+    /* Photo Gallery Card Inside "مجلد الصور" */
+    .photo-item-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-color);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .photo-item-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .photo-thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: var(--bg-subtle);
+      overflow: hidden;
+      cursor: zoom-in;
+      border-bottom: 1.5px solid var(--border-color);
+    }
+    .photo-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .photo-item-card:hover .photo-thumb-wrap img { transform: scale(1.04); }
+
+    .photo-card-body {
+      padding: 13px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .photo-caption-title {
+      font-size: clamp(0.96rem, 1.8vw, 1.06rem);
+      color: var(--text-main);
+      text-align: center;
+      word-wrap: break-word;
+      line-height: 1.45;
+    }
+
+    .photo-card-footer {
+      padding-top: 9px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .photo-date-tag {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .photo-card-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .empty-box {
+      text-align: center;
+      padding: clamp(32px, 5vw, 46px) 18px;
+      background: var(--bg-card);
+      border: 2px dashed var(--border-color);
+      border-radius: 26px;
+    }
+
+    /* ==========================================================================
+       5. ARTICLES SECTION (قسم المقالات مع برواز أصفر فاتح متحرك)
+       ========================================================================== */
+    .articles-section {
+      margin-top: clamp(18px, 3.5vw, 28px);
+      margin-bottom: 56px;
+      padding: clamp(18px, 3.2vw, 28px);
+      border-radius: 30px;
+    }
+
+    .articles-header {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-color);
+      border-radius: 22px;
+      padding: clamp(14px, 2.5vw, 20px) clamp(16px, 2.8vw, 22px);
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .articles-header-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .articles-icon-badge {
+      width: clamp(46px, 6vw, 54px);
+      height: clamp(46px, 6vw, 54px);
+      border-radius: 16px;
+      background: linear-gradient(135deg, #D4AF37 0%, #FDD5B1 100%);
+      color: #241708;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.35);
+    }
+
+    .articles-section-title {
+      font-size: clamp(1.3rem, 2.8vw, 1.7rem);
+      color: var(--text-main);
+    }
+
+    .articles-section-sub {
+      font-size: clamp(0.84rem, 1.6vw, 0.92rem);
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .articles-search-bar {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-color);
+      border-radius: 18px;
+      padding: clamp(10px, 2vw, 14px) clamp(14px, 2.4vw, 18px);
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .articles-count-badge {
+      padding: 6px 14px;
+      border-radius: 13px;
+      background: var(--bg-card-solid);
+      border: 1px solid var(--border-color);
+      color: var(--gold-dark);
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+    html.dark .articles-count-badge { color: var(--gold-light); }
+
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(14px, 2.5vw, 22px);
+      align-items: stretch;
+    }
+
+    .article-card {
+      background: var(--bg-card-solid);
+      border: 2px solid var(--border-color);
+      border-radius: 24px;
+      padding: clamp(16px, 2.8vw, 24px);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s ease, box-shadow 0.35s ease;
+    }
+    .article-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-3px);
+    }
+
+    .article-card.is-expanded {
+      grid-column: 1 / -1;
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-hover), 0 0 28px rgba(212, 175, 55, 0.22);
+      padding: clamp(20px, 3.5vw, 32px);
+      transform: none;
+    }
+
+    .empty-box-full {
+      grid-column: 1 / -1;
+    }
+
+    .article-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .article-date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--gold-dark);
+      font-size: 0.78rem;
+    }
+    html.dark .article-date-pill { color: var(--gold-light); }
+
+    .article-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-action-btn {
+      width: 35px;
+      height: 35px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .icon-action-btn:hover {
+      color: var(--gold-dark);
+      border-color: var(--border-color);
+      transform: translateY(-1px);
+    }
+    html.dark .icon-action-btn:hover { color: var(--gold-light); }
+    .icon-action-btn.delete:hover {
+      color: var(--danger-color);
+      background: var(--danger-bg);
+      border-color: rgba(220, 38, 38, 0.3);
+    }
+
+    @keyframes caretBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .article-title {
+      display: block;
+      width: 100%;
+      font-size: clamp(1.22rem, 2.5vw, 1.65rem);
+      line-height: 1.42;
+      color: var(--text-main);
+      margin-bottom: 10px;
+      white-space: normal;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      min-height: 2.6rem;
+    }
+
+    .article-card.is-expanded .article-title {
+      font-size: clamp(1.45rem, 3.1vw, 2rem);
+      margin-bottom: 14px;
+    }
+
+    .article-title.static-expanded { min-height: auto; }
+
+    .ticker-caret {
+      display: inline-block;
+      width: 3px;
+      height: 1.05em;
+      margin-inline-start: 4px;
+      vertical-align: -0.15em;
+      border-radius: 999px;
+      background: var(--gold);
+      box-shadow: 0 0 8px rgba(212, 175, 55, 0.7);
+      animation: caretBlink 0.75s steps(1, end) infinite;
+    }
+
+    .article-body-text {
+      font-size: clamp(0.88rem, 1.5vw, 0.96rem);
+      line-height: 1.75;
+      color: var(--text-secondary);
+      white-space: pre-line;
+      word-wrap: break-word;
+    }
+
+    .article-card.is-expanded .article-body-text {
+      font-size: clamp(0.98rem, 1.7vw, 1.08rem);
+      line-height: 1.9;
+    }
+
+    .read-more-wrap { margin-top: 12px; }
+
+    .btn-read-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      border-radius: 13px;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-color);
+      color: var(--gold-dark);
+      font-size: clamp(0.84rem, 1.5vw, 0.9rem);
+      transition: all 0.25s ease;
+    }
+    html.dark .btn-read-more { color: var(--gold-light); }
+    .btn-read-more:hover { border-color: var(--border-strong); background: rgba(212, 175, 55, 0.16); }
+    .btn-read-more svg { width: 15px; height: 15px; transition: transform 0.3s ease; }
+    .btn-read-more.expanded svg { transform: rotate(180deg); }
+
+    .article-image-box {
+      position: relative;
+      margin-top: 14px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-subtle);
+      cursor: zoom-in;
+    }
+    .article-image-box img {
+      display: block;
+      width: 100%;
+      max-height: clamp(160px, 24vw, 220px);
+      object-fit: cover;
+      transition: transform 0.35s ease, max-height 0.35s ease;
+    }
+    .article-card.is-expanded .article-image-box img {
+      max-height: clamp(260px, 45vw, 440px);
+    }
+    .article-image-box:hover img { transform: scale(1.025); }
+    .zoom-badge {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      padding: 5px 11px;
+      border-radius: 11px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--gold-dark);
+      font-size: 0.74rem;
+    }
+    html[dir="ltr"] .zoom-badge {
+      left: auto;
+      right: 10px;
+    }
+    html.dark .zoom-badge { color: var(--gold-light); }
+
+    /* ==========================================================================
+       6. MODALS, LIGHTBOX & TOAST
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: var(--modal-backdrop);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(10px, 2.5vw, 18px);
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 490px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-card-solid);
+      border: 2px solid var(--border-color);
+      border-radius: 26px;
+      padding: clamp(18px, 3.2vw, 24px);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .modal-title {
+      font-size: clamp(1.08rem, 2.2vw, 1.25rem);
+      color: var(--text-main);
+    }
+
+    .form-group { margin-bottom: 16px; }
+
+    .form-label {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 7px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 16px;
+      background: var(--bg-input);
+      border: 1.5px solid var(--border-color);
+      color: var(--text-main);
+      font-size: 0.94rem;
+      transition: border-color 0.25s ease;
+    }
+    .form-control:focus { border-color: var(--border-strong); }
+
+    textarea.form-control { resize: vertical; min-height: 110px; }
+
+    .color-picker-row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .color-swatch-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.65);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .color-swatch-btn.selected {
+      transform: scale(1.14);
+      box-shadow: 0 0 0 3px var(--bg-card-solid), 0 0 0 6px var(--gold);
+    }
+
+    .upload-dropzone {
+      width: 100%;
+      padding: 18px;
+      border-radius: 18px;
+      border: 2px dashed var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--gold-dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      transition: border-color 0.25s ease;
+    }
+    html.dark .upload-dropzone { color: var(--gold-light); }
+    .upload-dropzone:hover { border-color: var(--border-strong); }
+
+    .preview-image-wrap {
+      position: relative;
+      margin-top: 10px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1.5px solid var(--border-color);
+    }
+    .preview-image-wrap img { display: block; width: 100%; max-height: 210px; object-fit: cover; }
+    .preview-image-actions { position: absolute; top: 10px; left: 10px; display: flex; gap: 6px; }
+    html[dir="ltr"] .preview-image-actions { left: auto; right: 10px; }
+
+    .btn-small {
+      padding: 6px 12px;
+      border-radius: 11px;
+      font-size: 0.8rem;
+      background: var(--bg-card-solid);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+    }
+    .btn-small.danger { background: #DC2626; color: #FFFFFF; border-color: #DC2626; }
+
+    .modal-footer-btns { display: flex; align-items: center; gap: 10px; margin-top: 20px; }
+
+    .btn-secondary {
+      padding: 12px 20px;
+      border-radius: 16px;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-color);
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    .add-item-row { display: flex; gap: 8px; margin-bottom: 16px; }
+
+    .folder-items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 260px;
+      overflow-y: auto;
+      margin-bottom: 18px;
+    }
+
+    .folder-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 16px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+    }
+
+    .folder-item-toggle {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      text-align: start;
+      color: var(--text-main);
+      font-size: 0.92rem;
+    }
+
+    .check-circle {
+      width: 21px;
+      height: 21px;
+      border-radius: 7px;
+      border: 2px solid var(--gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .check-circle.checked { background: var(--gold); color: #241708; }
+    .item-done-text { text-decoration: line-through; opacity: 0.6; }
+
+    .detail-bottom-bar {
+      padding-top: 14px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Lightbox */
+    .lightbox-box { max-width: 900px; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .lightbox-top { width: 100%; display: flex; align-items: center; justify-content: space-between; color: #FFF5EB; }
+    .lightbox-img { max-width: 100%; max-height: 80vh; border-radius: 22px; border: 2px solid var(--gold); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7); }
+
+    /* Toast Notification */
+    .toast-banner {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 200;
+      width: max-content;
+      max-width: calc(100vw - 32px);
+      padding: 11px 20px;
+      border-radius: 16px;
+      background: var(--bg-card-solid);
+      border: 1.5px solid var(--border-strong);
+      color: var(--text-main);
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.28);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: clamp(0.84rem, 1.6vw, 0.92rem);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .toast-banner.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ==========================================================================
+       7. MOBILE & DESKTOP RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 640px) {
+      .hero-pen-stage { padding: 4px 12px; }
+      .master-folder-section { gap: 12px; }
+      .master-folder-card {
+        flex: 1 1 calc(50% - 8px);
+        max-width: calc(50% - 6px);
+        padding: 24px 10px 14px;
+        border-radius: 22px;
+      }
+      .master-folder-card .folder-stage { transform: scale(0.84); margin: -6px auto 8px; }
+      .master-title { font-size: 1.12rem; }
+      .master-desc { font-size: 0.76rem; margin-bottom: 12px; }
+      .master-footer-cta { font-size: 0.76rem; padding-top: 10px; }
+      .toolbar-box { flex-direction: column; align-items: stretch; }
+      .toolbar-box .btn-primary-gold, .search-wrapper { width: 100%; max-width: 100%; }
+      .folders-grid, .photos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .sub-folder-card { padding: 22px 10px 14px; border-radius: 20px; }
+      .sub-folder-card .folder-stage { transform: scale(0.84); margin: -6px auto 6px; }
+      .articles-section { padding: 14px; border-radius: 24px; }
+      .articles-header { flex-direction: column; align-items: stretch; }
+      .articles-header .btn-primary-gold { width: 100%; }
+      .articles-search-bar { flex-direction: column; align-items: stretch; }
+      .articles-count-badge { text-align: center; }
+      .articles-grid { grid-template-columns: 1fr; }
+      .modal-footer-btns { flex-direction: column; }
+      .modal-footer-btns .btn-primary-gold, .modal-footer-btns .btn-secondary { width: 100%; }
+      .add-item-row { flex-direction: column; }
+      .add-item-row .btn-primary-gold { width: 100%; }
+    }
+
+    @media (max-width: 370px) {
+      .master-folder-card { flex: 1 1 100%; max-width: 100%; }
+      .folders-grid, .photos-grid { grid-template-columns: 1fr; }
+      .sub-folder-card .folder-stage { transform: scale(0.95); margin: 0 auto 14px; }
+    }
+
+    @media (min-width: 1024px) {
+      .folders-grid, .photos-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Soft Orbs -->
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+
+  <div class="container">
+    <!-- 1. TOP BAR: CLEAN FOR VISITORS (LANGUAGE & THEME BUTTONS), OWNER BAR APPEARS ONLY AFTER SECRET LOGIN -->
+    <header class="top-bar">
+      <div id="ownerAdminStrip" class="owner-admin-strip owner-only">
+        <span class="owner-active-badge">
+          <span class="owner-dot"></span>
+          <span id="ownerModeActiveText">وضع النشر والإدارة مُفعّل</span>
+        </span>
+        <button id="openChangePinBtn" type="button" class="theme-toggle-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/>
+          </svg>
+          <span id="changePinBtnLabel">تغيير الرمز</span>
+        </button>
+        <button id="logoutOwnerBtn" type="button" class="theme-toggle-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="3" y="11" width="18" height="11" rx="3"></rect>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 11V7a5 5 0 0110 0v4"></path>
+          </svg>
+          <span id="logoutOwnerBtnLabel">خروج لوضع الزائر</span>
+        </button>
+      </div>
+
+      <!-- Language Switcher Button (ع ⇄ E) -->
+      <button id="langToggleBtn" type="button" class="theme-toggle-btn" aria-label="Switch Language">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path stroke-linecap="round" d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 010 18M12 3a14.5 14.5 0 000 18"></path>
+        </svg>
+        <span id="langToggleLabel">E</span>
+      </button>
+
+      <!-- Day/Night Crescent Moon Toggle Button -->
+      <button id="themeToggleBtn" type="button" class="theme-toggle-btn crescent-toggle-btn" aria-label="تبديل الوضع النهاري والليلي" title="تبديل الوضع النهاري والليلي">
+        <svg id="crescentMoonIcon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- 2. HERO HEADER (اسم محمد بسام بحركة القلم + ابدأ في تصميمك الاحترافي + 5 نقرات سرية للمالك) -->
+    <section class="hero-section">
+      <div id="secretOwnerTrigger" class="hero-pen-stage" aria-label="محمد بسام">
+        <div class="hero-pen-box">
+          <div id="penClipWrapper" class="pen-clip-wrapper">
+            <h1 id="heroNameHeading" class="hero-name-text">محمد بسام</h1>
+          </div>
+          <div id="penNibCursor" class="pen-nib-cursor" aria-hidden="true">
+            <div class="pen-nib-inner">
+              <span class="pen-ink-dot"></span>
+              <svg class="pen-svg" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L7.5 11.5L10 14.5V19H14V14.5L16.5 11.5L12 2ZM12 5.2L14.3 10.1L12.8 11.9H11.2L9.7 10.1L12 5.2ZM9 20.5H15V22H9V20.5Z"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p id="heroSubtitleText" class="hero-subtitle">ابدأ في تصميمك الاحترافي</p>
+
+      <div class="hero-divider" aria-hidden="true">
+        <span class="dot-gold"></span>
+        <span class="bar-gold"></span>
+        <span class="dot-apricot"></span>
+      </div>
+    </section>
+
+    <!-- 3. MAIN CONTENT (مجلد الحفظ + مجلد الصور + قسم المقالات) -->
+    <main>
+      <!-- VIEW A: TWO ADJACENT 3D MASTER FOLDERS WITH ANIMATED LIGHT YELLOW FRAMES -->
+      <section id="masterFolderView" class="master-folder-section">
+        <!-- 1. مجلد الحفظ -->
+        <div id="openMasterFolderCard" role="button" tabindex="0" class="master-folder-card animated-yellow-frame folder-card-hover">
+          <div>
+            <div class="folder-stage">
+              <div class="folder-3d-wrapper">
+                <div class="folder-tab"></div>
+                <div class="folder-back"></div>
+                <div class="folder-paper folder-paper-1">
+                  <div class="paper-line med"></div>
+                  <div class="paper-line short"></div>
+                </div>
+                <div class="folder-paper folder-paper-2">
+                  <div class="paper-line med"></div>
+                  <div class="paper-line full"></div>
+                  <div class="paper-line short"></div>
+                </div>
+                <div class="folder-front">
+                  <div class="folder-front-top">
+                    <span class="folder-decor-bar"></span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFF5EB" stroke-width="2.2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/>
+                    </svg>
+                  </div>
+                  <div class="folder-front-bottom">
+                    <span style="width:18px;height:4px;border-radius:999px;background:rgba(255,245,235,0.6);"></span>
+                    <span style="width:24px;height:4px;border-radius:999px;background:rgba(255,245,235,0.85);"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <h2 id="masterFolderTitle" class="master-title">مجلد الحفظ</h2>
+            <span id="masterFolderCountBadge" class="master-count-pill">0 مجلدات</span>
+            <p id="masterFolderDesc" class="master-desc">يحتوي على جميع مجلداتك ومشاريعك التصميمية المحفوظة</p>
+          </div>
+
+          <div class="master-footer-cta">
+            <span id="masterFolderCtaText">اضغط لفتح مجلد الحفظ</span>
+            <svg class="dir-flip-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 2. مجلد الصور -->
+        <div id="openPhotosFolderCard" role="button" tabindex="0" class="master-folder-card animated-yellow-frame photos-theme folder-card-hover">
+          <div>
+            <div class="folder-stage">
+              <div class="folder-3d-wrapper">
+                <div class="folder-tab"></div>
+                <div class="folder-back"></div>
+                <div class="folder-paper folder-paper-1">
+                  <div class="paper-line med"></div>
+                  <div class="paper-line short"></div>
+                </div>
+                <div class="folder-paper folder-paper-2">
+                  <div class="paper-line med"></div>
+                  <div class="paper-line full"></div>
+                  <div class="paper-line short"></div>
+                </div>
+                <div class="folder-front">
+                  <div class="folder-front-top">
+                    <span class="folder-decor-bar"></span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3B2814" stroke-width="2.2">
+                      <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+                      <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M21 15l-5-5L5 21"></path>
+                    </svg>
+                  </div>
+                  <div class="folder-front-bottom">
+                    <span style="width:18px;height:4px;border-radius:999px;background:rgba(59,40,20,0.35);"></span>
+                    <span style="width:24px;height:4px;border-radius:999px;background:rgba(59,40,20,0.6);"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <h2 id="masterPhotosTitle" class="master-title">مجلد الصور</h2>
+            <span id="masterPhotosCountBadge" class="master-count-pill">0 صور</span>
+            <p id="masterPhotosDesc" class="master-desc">احفظ صورك وتصاميمك واكتب اسم كل صورة تحتها</p>
+          </div>
+
+          <div class="master-footer-cta">
+            <span id="masterPhotosCtaText">اضغط لفتح مجلد الصور</span>
+            <svg class="dir-flip-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW B: INSIDE "مجلد الحفظ" -->
+      <section id="insideMasterView" class="inside-master-section hidden">
+        <div class="breadcrumb-bar">
+          <button id="backToMasterBtn" type="button" class="btn-back">
+            <svg class="dir-flip-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+            </svg>
+            <span id="backToHomeLabel1">رجوع إلى الرئيسية</span>
+          </button>
+
+          <div class="breadcrumb-pill">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="var(--gold)">
+              <path d="M2 6a2 2 0 012-2h5l2 2h5a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z"/>
+            </svg>
+            <span id="breadcrumbFoldersLabel">مجلد الحفظ / جميع المجلدات</span>
+          </div>
+        </div>
+
+        <div class="toolbar-box">
+          <button id="openCreateModalBtn" type="button" class="btn-primary-gold owner-only">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+            </svg>
+            <span id="createFolderBtnLabel">إنشاء مجلد جديد</span>
+          </button>
+
+          <div class="search-wrapper">
+            <input id="searchFolderInput" type="text" class="search-input" placeholder="ابحث داخل مجلد الحفظ..." />
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path stroke-linecap="round" d="M21 21l-4.35-4.35"></path>
+            </svg>
+            <button id="clearFolderSearchBtn" type="button" class="search-clear-btn hidden" title="مسح البحث" aria-label="مسح البحث">✕</button>
+          </div>
+        </div>
+
+        <div id="foldersGrid" class="folders-grid"></div>
+
+        <div id="emptyState" class="empty-box hidden">
+          <p id="emptyFoldersTitle" style="font-size:1.15rem;margin-bottom:8px;">لا توجد مجلدات مطابقة داخل مجلد الحفظ</p>
+          <p id="emptyFoldersDesc" style="font-size:0.9rem;color:var(--text-muted);margin-bottom:18px;">المجلدات المحفوظة تظهر هنا للمشاهدة والبحث</p>
+          <button id="emptyCreateBtn" type="button" class="btn-primary-gold owner-only">+ إنشاء أول مجلد</button>
+        </div>
+      </section>
+
+      <!-- VIEW C: INSIDE "مجلد الصور" -->
+      <section id="insidePhotosView" class="inside-master-section hidden">
+        <div class="breadcrumb-bar">
+          <button id="backFromPhotosBtn" type="button" class="btn-back">
+            <svg class="dir-flip-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+            </svg>
+            <span id="backToHomeLabel2">رجوع إلى الرئيسية</span>
+          </button>
+
+          <div class="breadcrumb-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.2">
+              <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 15l-5-5L5 21"></path>
+            </svg>
+            <span id="breadcrumbPhotosLabel">مجلد الصور / معرض الصور المحفوظة</span>
+          </div>
+        </div>
+
+        <div class="toolbar-box">
+          <button id="openAddPhotoModalBtn" type="button" class="btn-primary-gold owner-only">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+            </svg>
+            <span id="addPhotoBtnLabel">+ إضافة صورة</span>
+          </button>
+
+          <div class="search-wrapper">
+            <input id="searchPhotoInput" type="text" class="search-input" placeholder="ابحث في أسماء الصور..." />
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path stroke-linecap="round" d="M21 21l-4.35-4.35"></path>
+            </svg>
+            <button id="clearPhotoSearchBtn" type="button" class="search-clear-btn hidden" title="مسح البحث" aria-label="مسح البحث">✕</button>
+          </div>
+        </div>
+
+        <div id="photosGrid" class="photos-grid"></div>
+
+        <div id="emptyPhotosState" class="empty-box hidden">
+          <p id="emptyPhotosTitle" style="font-size:1.15rem;margin-bottom:8px;">مجلد الصور فارغ حالياً</p>
+          <p id="emptyPhotosDesc" style="font-size:0.9rem;color:var(--text-muted);margin-bottom:18px;">لا توجد صور معروضة في هذا المجلد حالياً</p>
+          <button id="emptyAddPhotoBtn" type="button" class="btn-primary-gold owner-only">+ إضافة أول صورة</button>
+        </div>
+      </section>
+
+      <!-- 4. ARTICLES SECTION WITH ANIMATED LIGHT YELLOW FRAME -->
+      <section id="articlesSection" class="articles-section animated-yellow-frame">
+        <div class="articles-header">
+          <div class="articles-header-info">
+            <div class="articles-icon-badge">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
+              </svg>
+            </div>
+            <div>
+              <h2 id="articlesSectionTitle" class="articles-section-title">قسم المقالات</h2>
+              <p id="articlesSectionSub" class="articles-section-sub">مقالات وأفكار ملهمة في التصميم الاحترافي والإبداع</p>
+            </div>
+          </div>
+
+          <button id="openAddArticleBtn" type="button" class="btn-primary-gold owner-only">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+            </svg>
+            <span id="addArticleBtnLabel">+ إضافة مقالة جديدة</span>
+          </button>
+        </div>
+
+        <div class="articles-search-bar">
+          <div class="search-wrapper">
+            <input id="searchArticleInput" type="text" class="search-input" placeholder="ابحث في عناوين المقالات ونصوصها..." aria-label="البحث في المقالات" />
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path stroke-linecap="round" d="M21 21l-4.35-4.35"></path>
+            </svg>
+            <button id="clearArticleSearchBtn" type="button" class="search-clear-btn hidden" title="مسح البحث" aria-label="مسح البحث">✕</button>
+          </div>
+          <span id="articlesCountBadge" class="articles-count-badge">عدد المقالات: 0</span>
+        </div>
+
+        <div id="articlesContainer" class="articles-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL 1: CREATE NEW FOLDER -->
+  <div id="createFolderModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="createModalHeading" class="modal-title">إنشاء مجلد جديد</h3>
+        <button id="closeCreateModalBtn" type="button" class="icon-action-btn" aria-label="إغلاق">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="createFolderForm">
+        <div class="form-group">
+          <label id="folderNameLabel" for="folderNameInput" class="form-label">اسم المجلد *</label>
+          <input id="folderNameInput" type="text" class="form-control" required maxlength="45" placeholder="مثال: تصاميم الهوية البصرية" />
+        </div>
+
+        <div class="form-group">
+          <label id="folderDescLabel" for="folderDescInput" class="form-label">ملاحظة أو وصف مختصر (اختياري)</label>
+          <input id="folderDescInput" type="text" class="form-control" maxlength="65" placeholder="مثال: ملفات الشعارات والألوان" />
+        </div>
+
+        <div class="form-group">
+          <label id="folderColorLabel" class="form-label">لون المجلد</label>
+          <div id="colorPickerGroup" class="color-picker-row"></div>
+        </div>
+
+        <div class="modal-footer-btns">
+          <button id="submitCreateFolderBtn" type="submit" class="btn-primary-gold" style="flex:1;">إنشاء المجلد</button>
+          <button id="cancelCreateBtn" type="button" class="btn-secondary">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: SUB-FOLDER DETAILS & ITEMS MANAGER -->
+  <div id="folderDetailModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <h3 id="detailFolderTitle" class="modal-title">اسم المجلد</h3>
+            <button id="renameFolderBtn" type="button" class="icon-action-btn owner-only" title="تعديل اسم المجلد">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+              </svg>
+            </button>
+          </div>
+          <p id="detailFolderDesc" style="font-size:0.84rem;color:var(--text-muted);margin-top:3px;"></p>
+        </div>
+
+        <button id="closeDetailModalBtn" type="button" class="icon-action-btn" aria-label="إغلاق">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div id="renameBox" class="hidden owner-only" style="display:flex;gap:8px;margin-bottom:14px;">
+        <input id="renameInput" type="text" class="form-control" placeholder="اكتب الاسم الجديد..." />
+        <button id="saveRenameBtn" type="button" class="btn-primary-gold" style="padding:10px 16px;">حفظ</button>
+        <button id="cancelRenameBtn" type="button" class="btn-secondary" style="padding:10px 14px;">إلغاء</button>
+      </div>
+
+      <form id="addItemForm" class="add-item-row owner-only">
+        <input id="newItemInput" type="text" class="form-control" required placeholder="أضف ملف تصميم أو ملاحظة داخل المجلد..." />
+        <button id="addItemSubmitBtn" type="submit" class="btn-primary-gold" style="padding:10px 18px;white-space:nowrap;">+ إضافة</button>
+      </form>
+
+      <div id="folderItemsList" class="folder-items-list"></div>
+
+      <div class="detail-bottom-bar">
+        <span id="detailDateText" style="font-size:0.8rem;color:var(--text-muted);"></span>
+
+        <div class="owner-only">
+          <button id="triggerDeleteBtn" type="button" class="btn-small danger">حذف المجلد</button>
+          <div id="confirmDeleteGroup" class="hidden" style="display:inline-flex;align-items:center;gap:6px;">
+            <span id="confirmDeleteText" style="font-size:0.8rem;color:var(--danger-color);">تأكيد الحذف؟</span>
+            <button id="confirmDeleteBtn" type="button" class="btn-small danger">نعم</button>
+            <button id="cancelDeleteBtn" type="button" class="btn-small">تراجع</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: ADD / EDIT ARTICLE -->
+  <div id="articleModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="articleModalHeading" class="modal-title">إضافة مقالة جديدة</h3>
+        <button id="closeArticleModalBtn" type="button" class="icon-action-btn" aria-label="إغلاق">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="articleForm">
+        <div class="form-group">
+          <label id="articleTitleLabel" for="articleTitleInput" class="form-label">عنوان المقالة *</label>
+          <input id="articleTitleInput" type="text" class="form-control" required maxlength="100" placeholder="اكتب عنوان المقالة البارز هنا..." />
+        </div>
+
+        <div class="form-group">
+          <label id="articleTextLabel" for="articleTextInput" class="form-label">إضافة نص (اختياري)</label>
+          <textarea id="articleTextInput" class="form-control" rows="4" placeholder="اكتب محتوى المقالة هنا (اختياري)..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label id="articleImageLabel" class="form-label">إضافة صورة (اختياري)</label>
+          <input id="articleImageFileInput" type="file" accept="image/*" class="hidden" />
+
+          <button id="triggerArticleImageBtn" type="button" class="upload-dropzone">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 15l-5-5L5 21"></path>
+            </svg>
+            <span id="chooseArticleImgText">اضغط لاختيار صورة من جهازك</span>
+          </button>
+
+          <div id="articleImagePreviewBox" class="preview-image-wrap hidden">
+            <img id="articleImagePreviewImg" src="" alt="معاينة الصورة" />
+            <div class="preview-image-actions">
+              <button id="changeArticleImageBtn" type="button" class="btn-small">تغيير</button>
+              <button id="removeArticleImageBtn" type="button" class="btn-small danger">إزالة</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer-btns">
+          <button id="articleSubmitBtn" type="submit" class="btn-primary-gold" style="flex:1;">نشر المقالة</button>
+          <button id="cancelArticleBtn" type="button" class="btn-secondary">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 4: IMAGE LIGHTBOX VIEWER -->
+  <div id="imageLightboxModal" class="modal-backdrop hidden">
+    <div class="lightbox-box">
+      <div class="lightbox-top">
+        <span id="lightboxTitle" style="font-size:1.05rem;">معاينة الصورة</span>
+        <button id="closeLightboxBtn" type="button" class="btn-primary-gold" style="padding:8px 16px;">إغلاق</button>
+      </div>
+      <img id="lightboxImage" class="lightbox-img" src="" alt="صورة مكبرة" />
+    </div>
+  </div>
+
+  <!-- MODAL 5: ADD / EDIT PHOTO IN "مجلد الصور" -->
+  <div id="photoModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="photoModalHeading" class="modal-title">إضافة صورة جديدة</h3>
+        <button id="closePhotoModalBtn" type="button" class="icon-action-btn" aria-label="إغلاق">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="photoForm">
+        <div id="photoUploadSection" class="form-group">
+          <label id="photoChooseLabel" class="form-label">اختر الصورة أو عدة صور *</label>
+          <input id="galleryPhotoFileInput" type="file" accept="image/*" multiple class="hidden" />
+
+          <button id="triggerGalleryPhotoBtn" type="button" class="upload-dropzone">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 15l-5-5L5 21"></path>
+            </svg>
+            <span id="chooseGalleryPhotosText">اضغط لاختيار صورة أو أكثر من جهازك</span>
+          </button>
+
+          <div id="galleryPhotoPreviewBox" class="preview-image-wrap hidden">
+            <img id="galleryPhotoPreviewImg" src="" alt="معاينة الصورة" />
+            <div class="preview-image-actions">
+              <span id="multiPhotosCountTag" class="btn-small hidden"></span>
+              <button id="changeGalleryPhotoBtn" type="button" class="btn-small">تغيير</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label id="photoCaptionLabel" for="galleryPhotoNameInput" class="form-label">اسم الصورة (يظهر تحت الصورة) *</label>
+          <input id="galleryPhotoNameInput" type="text" class="form-control" required maxlength="80" placeholder="اكتب اسم الصورة هنا..." />
+        </div>
+
+        <div class="modal-footer-btns">
+          <button id="photoSubmitBtn" type="submit" class="btn-primary-gold" style="flex:1;">حفظ الصورة</button>
+          <button id="cancelPhotoBtn" type="button" class="btn-secondary">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 6: SECRET OWNER LOGIN PIN (TRIGGERED ONLY BY 5 TAPS ON NAME OR ?admin) -->
+  <div id="ownerLoginModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:410px;">
+      <div class="modal-header">
+        <h3 id="ownerLoginHeading" class="modal-title">لوحة المالك (محمد بسام)</h3>
+        <button id="closeOwnerLoginBtn" type="button" class="icon-action-btn" aria-label="إغلاق">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="ownerLoginForm">
+        <div class="form-group">
+          <label id="ownerPinLabel" for="ownerPinInput" class="form-label">أدخل الرمز السري لتفعيل النشر والإدارة</label>
+          <input id="ownerPinInput" type="password" inputmode="numeric" class="form-control" required maxlength="20" placeholder="••••" autocomplete="off" />
+          <p id="ownerPinError" class="hidden" style="color:var(--danger-color);font-size:0.82rem;margin-top:7px;">الرمز السري غير صحيح، حاول مرة أخرى.</p>
+          <p id="ownerDefaultPinHint" style="color:var(--text-muted);font-size:0.78rem;margin-top:8px;">الرمز الافتراضي للدخول: 1234</p>
+        </div>
+
+        <div class="modal-footer-btns">
+          <button id="ownerLoginSubmitBtn" type="submit" class="btn-primary-gold" style="flex:1;">تفعيل النشر</button>
+          <button id="cancelOwnerLoginBtn" type="button" class="btn-secondary">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 7: CHANGE OWNER PIN -->
+  <div id="changePinModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:420px;">
+      <div class="modal-header">
+        <h3 id="changePinHeading" class="modal-title">تغيير الرمز السري للمالك</h3>
+        <button id="closeChangePinBtn" type="button" class="icon-action-btn" aria-label="إغلاق">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="changePinForm">
+        <div class="form-group">
+          <label id="currentPinLabel" for="currentPinInput" class="form-label">الرمز السري الحالي *</label>
+          <input id="currentPinInput" type="password" inputmode="numeric" class="form-control" required maxlength="20" placeholder="أدخل الرمز الحالي" />
+        </div>
+
+        <div class="form-group">
+          <label id="newPinLabel" for="newPinInput" class="form-label">الرمز السري الجديد *</label>
+          <input id="newPinInput" type="password" inputmode="numeric" class="form-control" required minlength="4" maxlength="20" placeholder="4 أرقام أو أكثر" />
+        </div>
+
+        <p id="changePinError" class="hidden" style="color:var(--danger-color);font-size:0.82rem;margin-bottom:10px;"></p>
+
+        <div class="modal-footer-btns">
+          <button id="saveNewPinBtn" type="submit" class="btn-primary-gold" style="flex:1;">حفظ الرمز الجديد</button>
+          <button id="cancelChangePinBtn" type="button" class="btn-secondary">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastBanner" class="toast-banner" role="status" aria-live="polite">
+    <span style="width:9px;height:9px;border-radius:50%;background:var(--gold);flex-shrink:0;"></span>
+    <span id="toastMessage">تم بنجاح</span>
+  </div>
+
+  <!-- ========================================================================
+       CLEAN, PROTECTED VANILLA JAVASCRIPT WITH BILINGUAL SUPPORT (AR ⇄ EN)
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Safe Storage Wrapper with In-Memory Fallback
+      const memoryFallback = {};
+      function safeGetStorage(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (e) {
+          return Object.prototype.hasOwnProperty.call(memoryFallback, key) ? memoryFallback[key] : null;
+        }
+      }
+      function safeSetStorage(key, value) {
+        try {
+          window.localStorage.setItem(key, value);
+          return true;
+        } catch (e) {
+          memoryFallback[key] = value;
+          return false;
+        }
+      }
+
+      const STORAGE_KEYS = {
+        LANG: 'mb_lang_v9',
+        THEME: 'mb_theme_v8',
+        FOLDERS: 'mb_folders_v8',
+        PHOTOS: 'mb_photos_v8',
+        ARTICLES: 'mb_articles_v8',
+        OWNER_PIN: 'mb_owner_pin_v8',
+        OWNER_SESSION: 'mb_owner_session_v8'
+      };
+
+      const TRANSLATIONS = {
+        ar: {
+          pageTitle: 'محمد بسام | ابدأ في تصميمك الاحترافي',
+          langBtn: 'E',
+          darkMode: 'الوضع الليلي',
+          lightMode: 'الوضع النهاري',
+          ownerActive: 'وضع النشر والإدارة مُفعّل',
+          changePinBtn: 'تغيير الرمز',
+          logoutOwnerBtn: 'خروج لوضع الزائر',
+          heroName: 'محمد بسام',
+          heroSubtitle: 'ابدأ في تصميمك الاحترافي',
+          masterFolderTitle: 'مجلد الحفظ',
+          masterFolderDesc: 'يحتوي على جميع مجلداتك ومشاريعك التصميمية المحفوظة',
+          masterFolderCta: 'اضغط لفتح مجلد الحفظ',
+          masterPhotosTitle: 'مجلد الصور',
+          masterPhotosDesc: 'احفظ صورك وتصاميمك واكتب اسم كل صورة تحتها',
+          masterPhotosCta: 'اضغط لفتح مجلد الصور',
+          foldersCount: (n) => `${n} مجلدات`,
+          photosCount: (n) => `${n} صور`,
+          itemsCount: (n) => `${n} عناصر`,
+          backHome: 'رجوع إلى الرئيسية',
+          breadcrumbFolders: 'مجلد الحفظ / جميع المجلدات',
+          breadcrumbPhotos: 'مجلد الصور / معرض الصور المحفوظة',
+          createFolderBtn: 'إنشاء مجلد جديد',
+          searchFoldersPh: 'ابحث داخل مجلد الحفظ...',
+          emptyFoldersTitle: 'لا توجد مجلدات مطابقة داخل مجلد الحفظ',
+          emptyFoldersDesc: 'المجلدات المحفوظة تظهر هنا للمشاهدة والبحث',
+          emptyCreateBtn: '+ إنشاء أول مجلد',
+          subFolderDefaultDesc: 'مجلد تصميم احترافي',
+          addPhotoBtn: '+ إضافة صورة',
+          searchPhotosPh: 'ابحث في أسماء الصور...',
+          emptyPhotosTitle: 'مجلد الصور فارغ حالياً',
+          emptyPhotosDescVisitor: 'لا توجد صور مضافة في هذا المجلد حالياً',
+          emptyPhotosDescOwner: 'اضغط على "+ إضافة صورة" لرفع صورك وكتابة اسم كل صورة تحتها',
+          emptyPhotosSearchTitle: (q) => `لا توجد صور تطابق "${q}"`,
+          emptyPhotosSearchDesc: 'جرّب البحث باسم آخر',
+          emptyAddPhotoBtn: '+ إضافة أول صورة',
+          zoomBadge: 'تكبير',
+          zoomPhotoBadge: 'تكبير الصورة',
+          articlesTitle: 'قسم المقالات',
+          articlesSub: 'مقالات وأفكار ملهمة في التصميم الاحترافي والإبداع',
+          addArticleBtn: '+ إضافة مقالة جديدة',
+          searchArticlesPh: 'ابحث في عناوين المقالات ونصوصها...',
+          articlesCount: (n) => `عدد المقالات: ${n}`,
+          articlesSearchCount: (f, t) => `نتائج البحث: ${f} من ${t}`,
+          emptyArticlesTitle: 'لا توجد مقالات منشورة حالياً',
+          emptyArticlesDescVisitor: 'سيتم عرض المقالات هنا فور نشرها',
+          emptyArticlesDescOwner: 'اضغط على "+ إضافة مقالة جديدة" لنشر أول مقالة لك',
+          emptyAddArticleBtn: '+ إضافة مقالة',
+          emptyArticlesSearchTitle: (q) => `لا توجد مقالات تطابق "${q}"`,
+          emptyArticlesSearchDesc: 'جرّب البحث بكلمة أخرى أو امسح مربع البحث لعرض جميع المقالات',
+          showAllArticlesBtn: 'عرض جميع المقالات',
+          readMore: 'اقرأ المزيد...',
+          readLess: 'عرض أقل',
+          today: 'اليوم',
+          recently: 'حديثاً',
+          createdAtPrefix: 'تاريخ الإنشاء: ',
+          noItemsInFolder: 'لا توجد ملاحظات أو ملفات داخل هذا المجلد بعد.',
+          createModalHeading: 'إنشاء مجلد جديد',
+          folderNameLabel: 'اسم المجلد *',
+          folderNamePh: 'مثال: تصاميم الهوية البصرية',
+          folderDescLabel: 'ملاحظة أو وصف مختصر (اختياري)',
+          folderDescPh: 'مثال: ملفات الشعارات والألوان',
+          folderColorLabel: 'لون المجلد',
+          submitCreateFolderBtn: 'إنشاء المجلد',
+          cancelBtn: 'إلغاء',
+          saveBtn: 'حفظ',
+          renamePh: 'اكتب الاسم الجديد...',
+          newItemPh: 'أضف ملف تصميم أو ملاحظة داخل المجلد...',
+          addItemBtn: '+ إضافة',
+          deleteFolderBtn: 'حذف المجلد',
+          confirmDeleteText: 'تأكيد الحذف؟',
+          yesBtn: 'نعم',
+          undoBtn: 'تراجع',
+          addArticleHeading: 'إضافة مقالة جديدة',
+          editArticleHeading: 'تعديل المقالة',
+          publishArticleBtn: 'نشر المقالة',
+          saveEditsBtn: 'حفظ التعديلات',
+          articleTitleLabel: 'عنوان المقالة *',
+          articleTitlePh: 'اكتب عنوان المقالة البارز هنا...',
+          articleTextLabel: 'إضافة نص (اختياري)',
+          articleTextPh: 'اكتب محتوى المقالة هنا (اختياري)...',
+          articleImageLabel: 'إضافة صورة (اختياري)',
+          chooseArticleImgText: 'اضغط لاختيار صورة من جهازك',
+          changeBtn: 'تغيير',
+          removeBtn: 'إزالة',
+          closeBtn: 'إغلاق',
+          addPhotoHeading: 'إضافة صورة إلى مجلد الصور',
+          editPhotoHeading: 'تعديل اسم الصورة',
+          savePhotoBtn: 'حفظ الصورة',
+          saveNewNameBtn: 'حفظ الاسم الجديد',
+          photoChooseLabel: 'اختر الصورة أو عدة صور *',
+          chooseGalleryPhotosText: 'اضغط لاختيار صورة أو أكثر من جهازك',
+          multiPhotosTag: (n) => `${n} صور محددة`,
+          photoCaptionLabel: 'اسم الصورة (يظهر تحت الصورة) *',
+          photoCaptionPh: 'اكتب اسم الصورة هنا...',
+          ownerLoginHeading: 'لوحة المالك (محمد بسام)',
+          ownerPinLabel: 'أدخل الرمز السري لتفعيل النشر والإدارة',
+          ownerPinError: 'الرمز السري غير صحيح، حاول مرة أخرى.',
+          ownerDefaultPinHint: 'الرمز الافتراضي للدخول: 1234',
+          ownerLoginSubmitBtn: 'تفعيل النشر',
+          changePinHeading: 'تغيير الرمز السري للمالك',
+          currentPinLabel: 'الرمز السري الحالي *',
+          currentPinPh: 'أدخل الرمز الحالي',
+          newPinLabel: 'الرمز السري الجديد *',
+          newPinPh: '4 أرقام أو أكثر',
+          saveNewPinBtn: 'حفظ الرمز الجديد',
+          toastOwnerEnabled: 'تم تفعيل وضع النشر والإدارة بنجاح',
+          toastOwnerDisabled: 'تم الخروج إلى وضع الزائر',
+          toastPinChanged: 'تم تغيير الرمز السري بنجاح',
+          toastFolderCreated: 'تم إنشاء المجلد بنجاح',
+          toastFolderRenamed: 'تم تعديل اسم المجلد',
+          toastFolderDeleted: 'تم حذف المجلد',
+          toastPhotoSaved: 'تم حفظ الصورة بنجاح',
+          toastPhotosSaved: (n) => `تم حفظ ${n} صور بنجاح`,
+          toastPhotoRenamed: 'تم تعديل اسم الصورة',
+          toastPhotoDeleted: 'تم حذف الصورة',
+          toastSelectPhotoFirst: 'يرجى اختيار صورة أولاً',
+          toastArticlePublished: 'تم نشر المقالة بنجاح',
+          toastArticleUpdated: 'تم تحديث المقالة',
+          toastArticleDeleted: 'تم حذف المقالة',
+          toastCopied: 'تم نسخ نص المقالة',
+          toastCopyFail: 'تعذر نسخ النص',
+          errCurrentPinWrong: 'الرمز السري الحالي غير صحيح.',
+          errNewPinShort: 'يجب أن يتكون الرمز الجديد من 4 خانات على الأقل.'
+        },
+        en: {
+          pageTitle: 'Mohammed Bassam | Start Your Professional Design',
+          langBtn: 'ع',
+          darkMode: 'Dark Mode',
+          lightMode: 'Light Mode',
+          ownerActive: 'Admin & Publishing Active',
+          changePinBtn: 'Change PIN',
+          logoutOwnerBtn: 'Visitor Mode',
+          heroName: 'Mohammed Bassam',
+          heroSubtitle: 'Start Your Professional Design',
+          masterFolderTitle: 'Storage Folder',
+          masterFolderDesc: 'Contains all your saved folders and design projects',
+          masterFolderCta: 'Click to open Storage Folder',
+          masterPhotosTitle: 'Photos Folder',
+          masterPhotosDesc: 'Save your images and write a title beneath each photo',
+          masterPhotosCta: 'Click to open Photos Folder',
+          foldersCount: (n) => `${n} Folders`,
+          photosCount: (n) => `${n} Photos`,
+          itemsCount: (n) => `${n} Items`,
+          backHome: 'Back to Home',
+          breadcrumbFolders: 'Storage Folder / All Folders',
+          breadcrumbPhotos: 'Photos Folder / Saved Gallery',
+          createFolderBtn: 'Create New Folder',
+          searchFoldersPh: 'Search inside Storage Folder...',
+          emptyFoldersTitle: 'No matching folders found',
+          emptyFoldersDesc: 'Saved folders appear here for browsing and search',
+          emptyCreateBtn: '+ Create First Folder',
+          subFolderDefaultDesc: 'Professional design folder',
+          addPhotoBtn: '+ Add Photo',
+          searchPhotosPh: 'Search photo titles...',
+          emptyPhotosTitle: 'Photos Folder is currently empty',
+          emptyPhotosDescVisitor: 'No photos have been added to this folder yet',
+          emptyPhotosDescOwner: 'Click "+ Add Photo" to upload images and caption them',
+          emptyPhotosSearchTitle: (q) => `No photos match "${q}"`,
+          emptyPhotosSearchDesc: 'Try searching with another name',
+          emptyAddPhotoBtn: '+ Add First Photo',
+          zoomBadge: 'Zoom',
+          zoomPhotoBadge: 'Enlarge Image',
+          articlesTitle: 'Articles Section',
+          articlesSub: 'Inspiring articles and insights on professional design & creativity',
+          addArticleBtn: '+ Add New Article',
+          searchArticlesPh: 'Search article titles and content...',
+          articlesCount: (n) => `Articles: ${n}`,
+          articlesSearchCount: (f, t) => `Results: ${f} of ${t}`,
+          emptyArticlesTitle: 'No published articles yet',
+          emptyArticlesDescVisitor: 'Articles will appear here once published',
+          emptyArticlesDescOwner: 'Click "+ Add New Article" to publish your first article',
+          emptyAddArticleBtn: '+ Add Article',
+          emptyArticlesSearchTitle: (q) => `No articles match "${q}"`,
+          emptyArticlesSearchDesc: 'Try another keyword or clear search to view all articles',
+          showAllArticlesBtn: 'Show All Articles',
+          readMore: 'Read more...',
+          readLess: 'Show less',
+          today: 'Today',
+          recently: 'Recently',
+          createdAtPrefix: 'Created: ',
+          noItemsInFolder: 'No notes or files inside this folder yet.',
+          createModalHeading: 'Create New Folder',
+          folderNameLabel: 'Folder Name *',
+          folderNamePh: 'e.g., Brand Identity Designs',
+          folderDescLabel: 'Short note or description (optional)',
+          folderDescPh: 'e.g., Logo files and color palettes',
+          folderColorLabel: 'Folder Color',
+          submitCreateFolderBtn: 'Create Folder',
+          cancelBtn: 'Cancel',
+          saveBtn: 'Save',
+          renamePh: 'Enter new name...',
+          newItemPh: 'Add a design file or note inside folder...',
+          addItemBtn: '+ Add',
+          deleteFolderBtn: 'Delete Folder',
+          confirmDeleteText: 'Confirm delete?',
+          yesBtn: 'Yes',
+          undoBtn: 'Cancel',
+          addArticleHeading: 'Add New Article',
+          editArticleHeading: 'Edit Article',
+          publishArticleBtn: 'Publish Article',
+          saveEditsBtn: 'Save Changes',
+          articleTitleLabel: 'Article Title *',
+          articleTitlePh: 'Write the main article title here...',
+          articleTextLabel: 'Article Text (optional)',
+          articleTextPh: 'Write your article content here (optional)...',
+          articleImageLabel: 'Attach Image (optional)',
+          chooseArticleImgText: 'Click to choose an image from your device',
+          changeBtn: 'Change',
+          removeBtn: 'Remove',
+          closeBtn: 'Close',
+          addPhotoHeading: 'Add Photo to Photos Folder',
+          editPhotoHeading: 'Edit Photo Title',
+          savePhotoBtn: 'Save Photo',
+          saveNewNameBtn: 'Save New Title',
+          photoChooseLabel: 'Choose one or more photos *',
+          chooseGalleryPhotosText: 'Click to select photos from your device',
+          multiPhotosTag: (n) => `${n} photos selected`,
+          photoCaptionLabel: 'Photo Title (shown below photo) *',
+          photoCaptionPh: 'Enter photo title here...',
+          ownerLoginHeading: 'Owner Panel (Mohammed Bassam)',
+          ownerPinLabel: 'Enter secret PIN to enable publishing & editing',
+          ownerPinError: 'Incorrect PIN, please try again.',
+          ownerDefaultPinHint: 'Default PIN: 1234',
+          ownerLoginSubmitBtn: 'Unlock Admin',
+          changePinHeading: 'Change Owner Secret PIN',
+          currentPinLabel: 'Current PIN *',
+          currentPinPh: 'Enter current PIN',
+          newPinLabel: 'New PIN *',
+          newPinPh: '4 digits or more',
+          saveNewPinBtn: 'Save New PIN',
+          toastOwnerEnabled: 'Admin & publishing mode enabled',
+          toastOwnerDisabled: 'Switched to visitor mode',
+          toastPinChanged: 'Secret PIN updated successfully',
+          toastFolderCreated: 'Folder created successfully',
+          toastFolderRenamed: 'Folder name updated',
+          toastFolderDeleted: 'Folder deleted',
+          toastPhotoSaved: 'Photo saved successfully',
+          toastPhotosSaved: (n) => `${n} photos saved successfully`,
+          toastPhotoRenamed: 'Photo title updated',
+          toastPhotoDeleted: 'Photo deleted',
+          toastSelectPhotoFirst: 'Please select an image first',
+          toastArticlePublished: 'Article published successfully',
+          toastArticleUpdated: 'Article updated',
+          toastArticleDeleted: 'Article deleted',
+          toastCopied: 'Article text copied',
+          toastCopyFail: 'Unable to copy text',
+          errCurrentPinWrong: 'Current PIN is incorrect.',
+          errNewPinShort: 'New PIN must be at least 4 characters.'
+        }
+      };
+
+      const DEFAULT_OWNER_PIN = '1234';
+      let currentLang = 'ar';
+      let isOwnerMode = false;
+      let secretTapCount = 0;
+      let secretTapTimer = null;
+
+      function t(key) {
+        const pack = TRANSLATIONS[currentLang] || TRANSLATIONS.ar;
+        return pack[key];
+      }
+
+      const FOLDER_COLORS = [
+        { id: 'royal-gold', nameAr: 'ذهبي ملكي', nameEn: 'Royal Gold', back: '#8E6810', frontLight: '#F5C748', frontDark: '#D4AF37', shadow: 'rgba(212,175,55,0.4)', swatch: '#D4AF37' },
+        { id: 'light-apricot', nameAr: 'مشمشي فاتح', nameEn: 'Light Apricot', back: '#B87235', frontLight: '#FFF5EB', frontDark: '#FDD5B1', shadow: 'rgba(253,213,177,0.45)', swatch: '#FDD5B1' },
+        { id: 'gold-apricot', nameAr: 'ذهبي مشمشي', nameEn: 'Gold Apricot', back: '#9E6E1E', frontLight: '#FDD5B1', frontDark: '#D4AF37', shadow: 'rgba(212,175,55,0.4)', swatch: '#E5B84B' },
+        { id: 'warm-amber', nameAr: 'كهرماني دافئ', nameEn: 'Warm Amber', back: '#7A4E12', frontLight: '#FBC28E', frontDark: '#C88A2E', shadow: 'rgba(200,138,46,0.4)', swatch: '#C88A2E' },
+        { id: 'champagne', nameAr: 'ذهبي فاتح', nameEn: 'Champagne Gold', back: '#8C6D23', frontLight: '#FFF5EB', frontDark: '#F5C748', shadow: 'rgba(245,199,72,0.4)', swatch: '#F5C748' }
+      ];
+
+      const DEFAULT_FOLDERS = [
+        {
+          id: 'fld-1',
+          name: 'تصاميم الهوية البصرية',
+          nameEn: 'Brand Identity Designs',
+          description: 'شعارات وألوان وهويات تجارية احترافية',
+          descriptionEn: 'Professional logos, color systems & brand guidelines',
+          colorId: 'royal-gold',
+          createdAt: 'اليوم',
+          items: [
+            { id: 'itm-1', text: 'الشعار الرئيسي بصيغة SVG عالية الدقة', textEn: 'Primary high-resolution SVG vector logo', done: true },
+            { id: 'itm-2', text: 'لوحة الألوان الذهبية والمشمشية', textEn: 'Gold & Light Apricot brand color palette', done: false },
+            { id: 'itm-3', text: 'نماذج العرض ثلاثية الأبعاد (Mockups)', textEn: '3D presentation mockups', done: false }
+          ]
+        },
+        {
+          id: 'fld-2',
+          name: 'مشاريع السوشيال ميديا',
+          nameEn: 'Social Media Projects',
+          description: 'قوالب إعلانية ومنشورات إبداعية',
+          descriptionEn: 'Creative ad templates and social posts',
+          colorId: 'light-apricot',
+          createdAt: 'اليوم',
+          items: [
+            { id: 'itm-4', text: 'تصميم حملة الإطلاق الرقمي', textEn: 'Digital launch campaign visuals', done: true },
+            { id: 'itm-5', text: 'بنرات إعلانية متجاوبة', textEn: 'Responsive promotional banners', done: false }
+          ]
+        },
+        {
+          id: 'fld-3',
+          name: 'مخطوطات الخط العربي',
+          nameEn: 'Arabic Calligraphy Works',
+          description: 'تشكيلات خطية وتصاميم فنية خاصة',
+          descriptionEn: 'Custom lettering and artistic compositions',
+          colorId: 'gold-apricot',
+          createdAt: 'اليوم',
+          items: [
+            { id: 'itm-6', text: 'مخطوطة فنية احترافية', textEn: 'Signature artistic calligraphy piece', done: true }
+          ]
+        }
+      ];
+
+      const DEFAULT_ARTICLES = [
+        {
+          id: 'art-1',
+          title: 'أساسيات بناء الهوية البصرية الاحترافية',
+          titleEn: 'Fundamentals of Building a Professional Visual Identity',
+          date: 'حديثاً',
+          text: 'تُعد الهوية البصرية الركيزة الأولى التي تمنح أي مشروع حضوراً فريداً لا يُنسى في أذهان الجمهور، حيث تجمع بين تناغم الألوان ووضوح الخطوط. ولكي تنجح الهوية البصرية في إيصال رسالتها، يجب اختيار لوحة ألوان متوازنة تعكس قيم العلامة التجارية، مع الحرص على مرونة الشعار ليتناسب مع مختلف المقاسات والمنصات الرقمية والمطبوعة بجودة عالية وثبات بصري مستمر.',
+          textEn: 'A strong visual identity is the cornerstone that gives any brand an unforgettable presence by uniting harmonious colors with clear typography. To communicate its message effectively, a visual identity needs a balanced color palette that reflects brand values, paired with a flexible logo that adapts cleanly across digital screens and print media with consistent visual quality.',
+          imageUrl: ''
+        },
+        {
+          id: 'art-2',
+          title: 'قوة الخطوط العربية في التصميم الحديث',
+          titleEn: 'The Power of Typography in Modern Design',
+          date: 'حديثاً',
+          text: 'يمتلك الخط العربي مرونة هندسية وجمالية استثنائية تجعله عنصراً بصرياً رئيسياً يغني التصميم عن الزخارف الزائدة ويمنحه طابعاً أصيلاً. إن اختيار الوزن المناسب للخط مثل الخطوط العريضة البارزة للعناوين والخطوط الواضحة للنصوص يساعد القارئ على التنقل البصري السلس، ويرفع من القيمة الفنية والاحترافية لأي واجهة مستخدم أو مطبوعة إعلانية.',
+          textEn: 'Typography carries remarkable geometric and aesthetic flexibility, acting as a primary visual element that elevates modern design without unnecessary clutter. Selecting the right font weights—bold expressive headings paired with legible body text—guides the reader smoothly and raises the artistic value of any user interface or publication.',
+          imageUrl: ''
+        }
+      ];
+
+      const PREVIEW_LIMIT = 95;
+
+      // State
+      let folders = [];
+      let photos = [];
+      let articles = [];
+      let expandedArticleIds = new Set();
+      let editingArticleId = null;
+      let pendingArticleImage = '';
+      let editingPhotoId = null;
+      let pendingGalleryPhotos = [];
+      let selectedColorId = 'royal-gold';
+      let activeFolderId = null;
+      let searchQuery = '';
+      let photoSearchQuery = '';
+      let articleSearchQuery = '';
+      let tickerTimers = [];
+
+      // DOM Elements Cache
+      const el = {
+        langToggleBtn: document.getElementById('langToggleBtn'),
+        langToggleLabel: document.getElementById('langToggleLabel'),
+        secretOwnerTrigger: document.getElementById('secretOwnerTrigger'),
+        ownerModeActiveText: document.getElementById('ownerModeActiveText'),
+        changePinBtnLabel: document.getElementById('changePinBtnLabel'),
+        logoutOwnerBtnLabel: document.getElementById('logoutOwnerBtnLabel'),
+        logoutOwnerBtn: document.getElementById('logoutOwnerBtn'),
+        openChangePinBtn: document.getElementById('openChangePinBtn'),
+        ownerLoginModal: document.getElementById('ownerLoginModal'),
+        ownerLoginHeading: document.getElementById('ownerLoginHeading'),
+        ownerPinLabel: document.getElementById('ownerPinLabel'),
+        ownerDefaultPinHint: document.getElementById('ownerDefaultPinHint'),
+        ownerLoginSubmitBtn: document.getElementById('ownerLoginSubmitBtn'),
+        closeOwnerLoginBtn: document.getElementById('closeOwnerLoginBtn'),
+        cancelOwnerLoginBtn: document.getElementById('cancelOwnerLoginBtn'),
+        ownerLoginForm: document.getElementById('ownerLoginForm'),
+        ownerPinInput: document.getElementById('ownerPinInput'),
+        ownerPinError: document.getElementById('ownerPinError'),
+        changePinModal: document.getElementById('changePinModal'),
+        changePinHeading: document.getElementById('changePinHeading'),
+        currentPinLabel: document.getElementById('currentPinLabel'),
+        newPinLabel: document.getElementById('newPinLabel'),
+        saveNewPinBtn: document.getElementById('saveNewPinBtn'),
+        closeChangePinBtn: document.getElementById('closeChangePinBtn'),
+        cancelChangePinBtn: document.getElementById('cancelChangePinBtn'),
+        changePinForm: document.getElementById('changePinForm'),
+        currentPinInput: document.getElementById('currentPinInput'),
+        newPinInput: document.getElementById('newPinInput'),
+        changePinError: document.getElementById('changePinError'),
+        themeToggleBtn: document.getElementById('themeToggleBtn'),
+        heroNameHeading: document.getElementById('heroNameHeading'),
+        heroSubtitleText: document.getElementById('heroSubtitleText'),
+        penClipWrapper: document.getElementById('penClipWrapper'),
+        penNibCursor: document.getElementById('penNibCursor'),
+        masterFolderView: document.getElementById('masterFolderView'),
+        insideMasterView: document.getElementById('insideMasterView'),
+        insidePhotosView: document.getElementById('insidePhotosView'),
+        openMasterFolderCard: document.getElementById('openMasterFolderCard'),
+        openPhotosFolderCard: document.getElementById('openPhotosFolderCard'),
+        masterFolderTitle: document.getElementById('masterFolderTitle'),
+        masterFolderDesc: document.getElementById('masterFolderDesc'),
+        masterFolderCtaText: document.getElementById('masterFolderCtaText'),
+        masterPhotosTitle: document.getElementById('masterPhotosTitle'),
+        masterPhotosDesc: document.getElementById('masterPhotosDesc'),
+        masterPhotosCtaText: document.getElementById('masterPhotosCtaText'),
+        masterFolderCountBadge: document.getElementById('masterFolderCountBadge'),
+        masterPhotosCountBadge: document.getElementById('masterPhotosCountBadge'),
+        backToMasterBtn: document.getElementById('backToMasterBtn'),
+        backFromPhotosBtn: document.getElementById('backFromPhotosBtn'),
+        backToHomeLabel1: document.getElementById('backToHomeLabel1'),
+        backToHomeLabel2: document.getElementById('backToHomeLabel2'),
+        breadcrumbFoldersLabel: document.getElementById('breadcrumbFoldersLabel'),
+        breadcrumbPhotosLabel: document.getElementById('breadcrumbPhotosLabel'),
+        createFolderBtnLabel: document.getElementById('createFolderBtnLabel'),
+        addPhotoBtnLabel: document.getElementById('addPhotoBtnLabel'),
+        openCreateModalBtn: document.getElementById('openCreateModalBtn'),
+        emptyCreateBtn: document.getElementById('emptyCreateBtn'),
+        emptyFoldersTitle: document.getElementById('emptyFoldersTitle'),
+        emptyFoldersDesc: document.getElementById('emptyFoldersDesc'),
+        searchFolderInput: document.getElementById('searchFolderInput'),
+        clearFolderSearchBtn: document.getElementById('clearFolderSearchBtn'),
+        foldersGrid: document.getElementById('foldersGrid'),
+        emptyState: document.getElementById('emptyState'),
+        openAddPhotoModalBtn: document.getElementById('openAddPhotoModalBtn'),
+        emptyAddPhotoBtn: document.getElementById('emptyAddPhotoBtn'),
+        searchPhotoInput: document.getElementById('searchPhotoInput'),
+        clearPhotoSearchBtn: document.getElementById('clearPhotoSearchBtn'),
+        photosGrid: document.getElementById('photosGrid'),
+        emptyPhotosState: document.getElementById('emptyPhotosState'),
+        emptyPhotosTitle: document.getElementById('emptyPhotosTitle'),
+        emptyPhotosDesc: document.getElementById('emptyPhotosDesc'),
+        photoModal: document.getElementById('photoModal'),
+        photoModalHeading: document.getElementById('photoModalHeading'),
+        photoChooseLabel: document.getElementById('photoChooseLabel'),
+        chooseGalleryPhotosText: document.getElementById('chooseGalleryPhotosText'),
+        photoCaptionLabel: document.getElementById('photoCaptionLabel'),
+        closePhotoModalBtn: document.getElementById('closePhotoModalBtn'),
+        cancelPhotoBtn: document.getElementById('cancelPhotoBtn'),
+        photoForm: document.getElementById('photoForm'),
+        photoUploadSection: document.getElementById('photoUploadSection'),
+        galleryPhotoFileInput: document.getElementById('galleryPhotoFileInput'),
+        triggerGalleryPhotoBtn: document.getElementById('triggerGalleryPhotoBtn'),
+        galleryPhotoPreviewBox: document.getElementById('galleryPhotoPreviewBox'),
+        galleryPhotoPreviewImg: document.getElementById('galleryPhotoPreviewImg'),
+        multiPhotosCountTag: document.getElementById('multiPhotosCountTag'),
+        changeGalleryPhotoBtn: document.getElementById('changeGalleryPhotoBtn'),
+        galleryPhotoNameInput: document.getElementById('galleryPhotoNameInput'),
+        photoSubmitBtn: document.getElementById('photoSubmitBtn'),
+        createFolderModal: document.getElementById('createFolderModal'),
+        createModalHeading: document.getElementById('createModalHeading'),
+        folderNameLabel: document.getElementById('folderNameLabel'),
+        folderDescLabel: document.getElementById('folderDescLabel'),
+        folderColorLabel: document.getElementById('folderColorLabel'),
+        submitCreateFolderBtn: document.getElementById('submitCreateFolderBtn'),
+        closeCreateModalBtn: document.getElementById('closeCreateModalBtn'),
+        cancelCreateBtn: document.getElementById('cancelCreateBtn'),
+        createFolderForm: document.getElementById('createFolderForm'),
+        folderNameInput: document.getElementById('folderNameInput'),
+        folderDescInput: document.getElementById('folderDescInput'),
+        colorPickerGroup: document.getElementById('colorPickerGroup'),
+        folderDetailModal: document.getElementById('folderDetailModal'),
+        closeDetailModalBtn: document.getElementById('closeDetailModalBtn'),
+        detailFolderTitle: document.getElementById('detailFolderTitle'),
+        detailFolderDesc: document.getElementById('detailFolderDesc'),
+        detailDateText: document.getElementById('detailDateText'),
+        renameFolderBtn: document.getElementById('renameFolderBtn'),
+        renameBox: document.getElementById('renameBox'),
+        renameInput: document.getElementById('renameInput'),
+        saveRenameBtn: document.getElementById('saveRenameBtn'),
+        cancelRenameBtn: document.getElementById('cancelRenameBtn'),
+        addItemForm: document.getElementById('addItemForm'),
+        newItemInput: document.getElementById('newItemInput'),
+        addItemSubmitBtn: document.getElementById('addItemSubmitBtn'),
+        folderItemsList: document.getElementById('folderItemsList'),
+        triggerDeleteBtn: document.getElementById('triggerDeleteBtn'),
+        confirmDeleteText: document.getElementById('confirmDeleteText'),
+        confirmDeleteGroup: document.getElementById('confirmDeleteGroup'),
+        confirmDeleteBtn: document.getElementById('confirmDeleteBtn'),
+        cancelDeleteBtn: document.getElementById('cancelDeleteBtn'),
+        articlesSectionTitle: document.getElementById('articlesSectionTitle'),
+        articlesSectionSub: document.getElementById('articlesSectionSub'),
+        addArticleBtnLabel: document.getElementById('addArticleBtnLabel'),
+        searchArticleInput: document.getElementById('searchArticleInput'),
+        clearArticleSearchBtn: document.getElementById('clearArticleSearchBtn'),
+        articlesCountBadge: document.getElementById('articlesCountBadge'),
+        articlesContainer: document.getElementById('articlesContainer'),
+        openAddArticleBtn: document.getElementById('openAddArticleBtn'),
+        articleModal: document.getElementById('articleModal'),
+        articleModalHeading: document.getElementById('articleModalHeading'),
+        articleTitleLabel: document.getElementById('articleTitleLabel'),
+        articleTextLabel: document.getElementById('articleTextLabel'),
+        articleImageLabel: document.getElementById('articleImageLabel'),
+        chooseArticleImgText: document.getElementById('chooseArticleImgText'),
+        closeArticleModalBtn: document.getElementById('closeArticleModalBtn'),
+        cancelArticleBtn: document.getElementById('cancelArticleBtn'),
+        articleForm: document.getElementById('articleForm'),
+        articleTitleInput: document.getElementById('articleTitleInput'),
+        articleTextInput: document.getElementById('articleTextInput'),
+        articleImageFileInput: document.getElementById('articleImageFileInput'),
+        triggerArticleImageBtn: document.getElementById('triggerArticleImageBtn'),
+        articleImagePreviewBox: document.getElementById('articleImagePreviewBox'),
+        articleImagePreviewImg: document.getElementById('articleImagePreviewImg'),
+        changeArticleImageBtn: document.getElementById('changeArticleImageBtn'),
+        removeArticleImageBtn: document.getElementById('removeArticleImageBtn'),
+        articleSubmitBtn: document.getElementById('articleSubmitBtn'),
+        imageLightboxModal: document.getElementById('imageLightboxModal'),
+        lightboxTitle: document.getElementById('lightboxTitle'),
+        lightboxImage: document.getElementById('lightboxImage'),
+        closeLightboxBtn: document.getElementById('closeLightboxBtn'),
+        toastBanner: document.getElementById('toastBanner'),
+        toastMessage: document.getElementById('toastMessage')
+      };
+
+      // ======================================================================
+      // LANGUAGE SWITCHING (ARABIC ⇄ ENGLISH + RTL ⇄ LTR)
+      // ======================================================================
+      function applyLanguage(lang) {
+        try {
+          currentLang = lang === 'en' ? 'en' : 'ar';
+          const isEn = currentLang === 'en';
+          const html = document.documentElement;
+          html.setAttribute('lang', currentLang);
+          html.setAttribute('dir', isEn ? 'ltr' : 'rtl');
+          document.title = t('pageTitle');
+
+          // Top bar & Hero
+          el.langToggleLabel.textContent = t('langBtn');
+          el.ownerModeActiveText.textContent = t('ownerActive');
+          el.changePinBtnLabel.textContent = t('changePinBtn');
+          el.logoutOwnerBtnLabel.textContent = t('logoutOwnerBtn');
+          el.heroNameHeading.textContent = t('heroName');
+          el.heroSubtitleText.textContent = t('heroSubtitle');
+          el.secretOwnerTrigger.setAttribute('aria-label', t('heroName'));
+
+          const isDark = html.classList.contains('dark');
+          const themeTooltip = isDark ? t('lightMode') : t('darkMode');
+          el.themeToggleBtn.setAttribute('aria-label', themeTooltip);
+          el.themeToggleBtn.setAttribute('title', themeTooltip);
+
+          // Master folders
+          el.masterFolderTitle.textContent = t('masterFolderTitle');
+          el.masterFolderDesc.textContent = t('masterFolderDesc');
+          el.masterFolderCtaText.textContent = t('masterFolderCta');
+          el.masterPhotosTitle.textContent = t('masterPhotosTitle');
+          el.masterPhotosDesc.textContent = t('masterPhotosDesc');
+          el.masterPhotosCtaText.textContent = t('masterPhotosCta');
+
+          // Inside Folders & Photos
+          el.backToHomeLabel1.textContent = t('backHome');
+          el.backToHomeLabel2.textContent = t('backHome');
+          el.breadcrumbFoldersLabel.textContent = t('breadcrumbFolders');
+          el.breadcrumbPhotosLabel.textContent = t('breadcrumbPhotos');
+          el.createFolderBtnLabel.textContent = t('createFolderBtn');
+          el.searchFolderInput.placeholder = t('searchFoldersPh');
+          el.emptyFoldersTitle.textContent = t('emptyFoldersTitle');
+          el.emptyFoldersDesc.textContent = t('emptyFoldersDesc');
+          el.emptyCreateBtn.textContent = t('emptyCreateBtn');
+          el.addPhotoBtnLabel.textContent = t('addPhotoBtn');
+          el.searchPhotoInput.placeholder = t('searchPhotosPh');
+          el.emptyAddPhotoBtn.textContent = t('emptyAddPhotoBtn');
+
+          // Articles Section
+          el.articlesSectionTitle.textContent = t('articlesTitle');
+          el.articlesSectionSub.textContent = t('articlesSub');
+          el.addArticleBtnLabel.textContent = t('addArticleBtn');
+          el.searchArticleInput.placeholder = t('searchArticlesPh');
+
+          // Modals Static Labels & Placeholders
+          el.createModalHeading.textContent = t('createModalHeading');
+          el.folderNameLabel.textContent = t('folderNameLabel');
+          el.folderNameInput.placeholder = t('folderNamePh');
+          el.folderDescLabel.textContent = t('folderDescLabel');
+          el.folderDescInput.placeholder = t('folderDescPh');
+          el.folderColorLabel.textContent = t('folderColorLabel');
+          el.submitCreateFolderBtn.textContent = t('submitCreateFolderBtn');
+          el.cancelCreateBtn.textContent = t('cancelBtn');
+
+          el.renameInput.placeholder = t('renamePh');
+          el.saveRenameBtn.textContent = t('saveBtn');
+          el.cancelRenameBtn.textContent = t('cancelBtn');
+          el.newItemInput.placeholder = t('newItemPh');
+          el.addItemSubmitBtn.textContent = t('addItemBtn');
+          el.triggerDeleteBtn.textContent = t('deleteFolderBtn');
+          el.confirmDeleteText.textContent = t('confirmDeleteText');
+          el.confirmDeleteBtn.textContent = t('yesBtn');
+          el.cancelDeleteBtn.textContent = t('undoBtn');
+
+          el.articleTitleLabel.textContent = t('articleTitleLabel');
+          el.articleTitleInput.placeholder = t('articleTitlePh');
+          el.articleTextLabel.textContent = t('articleTextLabel');
+          el.articleTextInput.placeholder = t('articleTextPh');
+          el.articleImageLabel.textContent = t('articleImageLabel');
+          el.chooseArticleImgText.textContent = t('chooseArticleImgText');
+          el.changeArticleImageBtn.textContent = t('changeBtn');
+          el.removeArticleImageBtn.textContent = t('removeBtn');
+          el.cancelArticleBtn.textContent = t('cancelBtn');
+
+          el.closeLightboxBtn.textContent = t('closeBtn');
+
+          el.photoChooseLabel.textContent = t('photoChooseLabel');
+          el.chooseGalleryPhotosText.textContent = t('chooseGalleryPhotosText');
+          el.changeGalleryPhotoBtn.textContent = t('changeBtn');
+          el.photoCaptionLabel.textContent = t('photoCaptionLabel');
+          el.galleryPhotoNameInput.placeholder = t('photoCaptionPh');
+          el.cancelPhotoBtn.textContent = t('cancelBtn');
+
+          el.ownerLoginHeading.textContent = t('ownerLoginHeading');
+          el.ownerPinLabel.textContent = t('ownerPinLabel');
+          el.ownerPinError.textContent = t('ownerPinError');
+          el.ownerDefaultPinHint.textContent = t('ownerDefaultPinHint');
+          el.ownerLoginSubmitBtn.textContent = t('ownerLoginSubmitBtn');
+          el.cancelOwnerLoginBtn.textContent = t('cancelBtn');
+
+          el.changePinHeading.textContent = t('changePinHeading');
+          el.currentPinLabel.textContent = t('currentPinLabel');
+          el.currentPinInput.placeholder = t('currentPinPh');
+          el.newPinLabel.textContent = t('newPinLabel');
+          el.newPinInput.placeholder = t('newPinPh');
+          el.saveNewPinBtn.textContent = t('saveNewPinBtn');
+          el.cancelChangePinBtn.textContent = t('cancelBtn');
+
+          safeSetStorage(STORAGE_KEYS.LANG, currentLang);
+
+          renderColorPicker();
+          renderFolders();
+          renderPhotos();
+          renderArticles();
+          if (activeFolderId) {
+            const folder = folders.find(f => f.id === activeFolderId);
+            if (folder) {
+              el.detailFolderTitle.textContent = getLocalizedFolderTitle(folder);
+              el.detailFolderDesc.textContent = getLocalizedFolderDesc(folder);
+              el.detailDateText.textContent = t('createdAtPrefix') + formatLocalizedDate(folder.createdAt);
+              renderFolderItems(folder);
+            }
+          }
+        } catch (e) {}
+      }
+
+      function initLanguage() {
+        const savedLang = safeGetStorage(STORAGE_KEYS.LANG);
+        applyLanguage(savedLang === 'en' ? 'en' : 'ar');
+      }
+
+      function getLocalizedFolderTitle(folder) {
+        return currentLang === 'en' && folder.nameEn ? folder.nameEn : (folder.name || '');
+      }
+
+      function getLocalizedFolderDesc(folder) {
+        if (currentLang === 'en') {
+          return folder.descriptionEn || folder.description || t('subFolderDefaultDesc');
+        }
+        return folder.description || t('subFolderDefaultDesc');
+      }
+
+      function getLocalizedItemText(item) {
+        return currentLang === 'en' && item.textEn ? item.textEn : (item.text || '');
+      }
+
+      function getLocalizedArticleTitle(art) {
+        return currentLang === 'en' && art.titleEn ? art.titleEn : (art.title || '');
+      }
+
+      function getLocalizedArticleText(art) {
+        return currentLang === 'en' && art.textEn ? art.textEn : (art.text || '');
+      }
+
+      function formatLocalizedDate(dateStr) {
+        if (!dateStr || dateStr === 'اليوم') return t('today');
+        if (dateStr === 'حديثاً') return t('recently');
+        return dateStr;
+      }
+
+      // ======================================================================
+      // SECRET OWNER ACCESS & VISITOR READ-ONLY MODE
+      // ======================================================================
+      function getOwnerPin() {
+        const savedPin = safeGetStorage(STORAGE_KEYS.OWNER_PIN);
+        return savedPin && savedPin.trim().length > 0 ? savedPin.trim() : DEFAULT_OWNER_PIN;
+      }
+
+      function openSecretLoginPrompt() {
+        if (isOwnerMode) return;
+        el.ownerPinInput.value = '';
+        el.ownerPinError.classList.add('hidden');
+        el.ownerLoginModal.classList.remove('hidden');
+        setTimeout(() => el.ownerPinInput.focus(), 50);
+      }
+
+      function setOwnerMode(enabled, notify) {
+        try {
+          isOwnerMode = Boolean(enabled);
+          if (isOwnerMode) {
+            document.body.classList.add('owner-mode');
+            try { window.sessionStorage.setItem(STORAGE_KEYS.OWNER_SESSION, '1'); } catch (e) {}
+            if (notify) showToast(t('toastOwnerEnabled'));
+          } else {
+            document.body.classList.remove('owner-mode');
+            try { window.sessionStorage.removeItem(STORAGE_KEYS.OWNER_SESSION); } catch (e) {}
+
+            el.createFolderModal.classList.add('hidden');
+            el.articleModal.classList.add('hidden');
+            el.photoModal.classList.add('hidden');
+            el.changePinModal.classList.add('hidden');
+            el.renameBox.classList.add('hidden');
+            el.confirmDeleteGroup.classList.add('hidden');
+            if (notify) showToast(t('toastOwnerDisabled'));
+          }
+
+          renderFolders();
+          renderPhotos();
+          renderArticles();
+          if (activeFolderId) {
+            const folder = folders.find(f => f.id === activeFolderId);
+            if (folder) renderFolderItems(folder);
+          }
+        } catch (e) {}
+      }
+
+      function initOwnerAccess() {
+        let activeSession = false;
+        try {
+          activeSession = window.sessionStorage.getItem(STORAGE_KEYS.OWNER_SESSION) === '1';
+        } catch (e) {}
+        setOwnerMode(activeSession, false);
+
+        try {
+          const urlParams = new URLSearchParams(window.location.search);
+          if (urlParams.has('admin') && !activeSession) {
+            const adminParam = urlParams.get('admin');
+            if (adminParam && adminParam === getOwnerPin()) {
+              setOwnerMode(true, true);
+            } else {
+              openSecretLoginPrompt();
+            }
+          }
+        } catch (e) {}
+      }
+
+      function requireOwner() {
+        return Boolean(isOwnerMode);
+      }
+
+      // ======================================================================
+      // THEME MANAGEMENT
+      // ======================================================================
+      function applyTheme(mode) {
+        try {
+          const html = document.documentElement;
+          if (mode === 'dark') {
+            html.classList.add('dark');
+            html.classList.remove('light');
+            el.themeToggleBtn.setAttribute('aria-label', t('lightMode'));
+            el.themeToggleBtn.setAttribute('title', t('lightMode'));
+          } else {
+            html.classList.remove('dark');
+            html.classList.add('light');
+            el.themeToggleBtn.setAttribute('aria-label', t('darkMode'));
+            el.themeToggleBtn.setAttribute('title', t('darkMode'));
+          }
+          safeSetStorage(STORAGE_KEYS.THEME, mode);
+        } catch (e) {}
+      }
+
+      function initTheme() {
+        const saved = safeGetStorage(STORAGE_KEYS.THEME);
+        applyTheme(saved === 'dark' ? 'dark' : 'light');
+      }
+
+      // ======================================================================
+      // HERO PEN WRITING ANIMATION FOR "محمد بسام" / "Mohammed Bassam"
+      // ======================================================================
+      function startHeroPenAnimation() {
+        try {
+          if (!el.penClipWrapper || !el.penNibCursor) return;
+          const writeTime = 2100;
+          const holdTime = 1800;
+          const eraseTime = 1350;
+          const pauseTime = 500;
+          const cycle = writeTime + holdTime + eraseTime + pauseTime;
+          let startTs = null;
+
+          function easeInOut(t) {
+            return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+          }
+
+          function step(ts) {
+            if (!startTs) startTs = ts;
+            const elapsed = (ts - startTs) % cycle;
+            let progress = 0;
+            let activeWriting = false;
+
+            if (elapsed < writeTime) {
+              activeWriting = true;
+              progress = easeInOut(elapsed / writeTime);
+            } else if (elapsed < writeTime + holdTime) {
+              progress = 1;
+            } else if (elapsed < writeTime + holdTime + eraseTime) {
+              activeWriting = true;
+              const t = (elapsed - writeTime - holdTime) / eraseTime;
+              progress = 1 - easeInOut(t);
+            } else {
+              progress = 0;
+            }
+
+            const unrevealed = (1 - progress) * 100;
+            if (currentLang === 'en') {
+              el.penClipWrapper.style.clipPath = `inset(0 ${unrevealed.toFixed(2)}% 0 0)`;
+              el.penNibCursor.style.right = 'auto';
+              el.penNibCursor.style.left = `${(progress * 100).toFixed(2)}%`;
+            } else {
+              el.penClipWrapper.style.clipPath = `inset(0 0 0 ${unrevealed.toFixed(2)}%)`;
+              el.penNibCursor.style.left = 'auto';
+              el.penNibCursor.style.right = `${(progress * 100).toFixed(2)}%`;
+            }
+            el.penNibCursor.style.opacity = activeWriting ? '1' : (progress === 1 ? '0.35' : '0.85');
+            requestAnimationFrame(step);
+          }
+
+          requestAnimationFrame(step);
+        } catch (e) {}
+      }
+
+      // ======================================================================
+      // STORAGE LOAD & SAVE
+      // ======================================================================
+      function loadData() {
+        try {
+          const rawFolders = safeGetStorage(STORAGE_KEYS.FOLDERS);
+          folders = rawFolders ? JSON.parse(rawFolders) : JSON.parse(JSON.stringify(DEFAULT_FOLDERS));
+          if (!Array.isArray(folders)) folders = JSON.parse(JSON.stringify(DEFAULT_FOLDERS));
+        } catch (e) {
+          folders = JSON.parse(JSON.stringify(DEFAULT_FOLDERS));
+        }
+
+        try {
+          const rawPhotos = safeGetStorage(STORAGE_KEYS.PHOTOS);
+          photos = rawPhotos ? JSON.parse(rawPhotos) : [];
+          if (!Array.isArray(photos)) photos = [];
+        } catch (e) {
+          photos = [];
+        }
+
+        try {
+          const rawArticles = safeGetStorage(STORAGE_KEYS.ARTICLES);
+          articles = rawArticles ? JSON.parse(rawArticles) : JSON.parse(JSON.stringify(DEFAULT_ARTICLES));
+          if (!Array.isArray(articles)) articles = JSON.parse(JSON.stringify(DEFAULT_ARTICLES));
+        } catch (e) {
+          articles = JSON.parse(JSON.stringify(DEFAULT_ARTICLES));
+        }
+      }
+
+      function saveFolders() {
+        safeSetStorage(STORAGE_KEYS.FOLDERS, JSON.stringify(folders));
+      }
+
+      function savePhotos() {
+        safeSetStorage(STORAGE_KEYS.PHOTOS, JSON.stringify(photos));
+      }
+
+      function saveArticles() {
+        safeSetStorage(STORAGE_KEYS.ARTICLES, JSON.stringify(articles));
+      }
+
+      function updateMasterBadges() {
+        if (el.masterFolderCountBadge) el.masterFolderCountBadge.textContent = t('foldersCount')(folders.length);
+        if (el.masterPhotosCountBadge) el.masterPhotosCountBadge.textContent = t('photosCount')(photos.length);
+      }
+
+      // ======================================================================
+      // FOLDERS RENDERING & ACTIONS (CLEAN COVERS WITHOUT ANY TEXT)
+      // ======================================================================
+      function getFolderColor(colorId) {
+        return FOLDER_COLORS.find(c => c.id === colorId) || FOLDER_COLORS[0];
+      }
+
+      function renderColorPicker() {
+        try {
+          el.colorPickerGroup.innerHTML = '';
+          FOLDER_COLORS.forEach(col => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.title = currentLang === 'en' ? col.nameEn : col.nameAr;
+            btn.className = 'color-swatch-btn' + (col.id === selectedColorId ? ' selected' : '');
+            btn.style.background = col.swatch;
+            if (col.id === selectedColorId) {
+              btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#241708" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>';
+            }
+            btn.addEventListener('click', () => {
+              selectedColorId = col.id;
+              renderColorPicker();
+            });
+            el.colorPickerGroup.appendChild(btn);
+          });
+        } catch (e) {}
+      }
+
+      function renderFolders() {
+        try {
+          updateMasterBadges();
+          const q = searchQuery.trim().toLowerCase();
+          if (el.clearFolderSearchBtn) {
+            el.clearFolderSearchBtn.classList.toggle('hidden', q.length === 0);
+          }
+
+          const list = folders.filter(f =>
+            (f.name || '').toLowerCase().includes(q) ||
+            (f.nameEn && f.nameEn.toLowerCase().includes(q)) ||
+            (f.description && f.description.toLowerCase().includes(q)) ||
+            (f.descriptionEn && f.descriptionEn.toLowerCase().includes(q))
+          );
+
+          el.foldersGrid.innerHTML = '';
+          if (list.length === 0) {
+            el.foldersGrid.classList.add('hidden');
+            el.emptyState.classList.remove('hidden');
+            return;
+          }
+
+          el.emptyState.classList.add('hidden');
+          el.foldersGrid.classList.remove('hidden');
+
+          list.forEach(folder => {
+            const theme = getFolderColor(folder.colorId);
+            const count = Array.isArray(folder.items) ? folder.items.length : 0;
+            const titleText = getLocalizedFolderTitle(folder);
+            const descText = getLocalizedFolderDesc(folder);
+
+            const card = document.createElement('div');
+            card.className = 'sub-folder-card folder-card-hover';
+            card.setAttribute('role', 'button');
+            card.setAttribute('tabindex', '0');
+            card.style.setProperty('--folder-back', theme.back);
+            card.style.setProperty('--folder-front-light', theme.frontLight);
+            card.style.setProperty('--folder-front-dark', theme.frontDark);
+            card.style.setProperty('--folder-shadow', theme.shadow);
+
+            card.innerHTML = `
+              <div class="folder-stage">
+                <div class="folder-3d-wrapper">
+                  <div class="folder-tab"></div>
+                  <div class="folder-back"></div>
+                  <div class="folder-paper folder-paper-1">
+                    <div class="paper-line med"></div>
+                    <div class="paper-line short"></div>
+                  </div>
+                  <div class="folder-paper folder-paper-2">
+                    <div class="paper-line med"></div>
+                    <div class="paper-line full"></div>
+                    <div class="paper-line short"></div>
+                  </div>
+                  <div class="folder-front">
+                    <div class="folder-front-top">
+                      <span class="folder-decor-bar"></span>
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFF5EB" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                      </svg>
+                    </div>
+                    <div class="folder-front-bottom">
+                      <span style="width:16px;height:4px;border-radius:999px;background:rgba(255,245,235,0.6);"></span>
+                      <span style="width:22px;height:4px;border-radius:999px;background:rgba(255,245,235,0.85);"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <h3 class="sub-folder-title">${escapeHTML(titleText)}</h3>
+              <p class="sub-folder-desc">${escapeHTML(descText)}</p>
+              <div class="sub-folder-footer">
+                <span>${t('itemsCount')(count)}</span>
+                <svg class="dir-flip-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                </svg>
+              </div>
+            `;
+
+            card.addEventListener('click', () => openFolderDetail(folder.id));
+            card.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openFolderDetail(folder.id);
+              }
+            });
+            el.foldersGrid.appendChild(card);
+          });
+        } catch (e) {}
+      }
+
+      function openFolderDetail(folderId) {
+        try {
+          const folder = folders.find(f => f.id === folderId);
+          if (!folder) return;
+          activeFolderId = folderId;
+
+          el.detailFolderTitle.textContent = getLocalizedFolderTitle(folder);
+          el.detailFolderDesc.textContent = getLocalizedFolderDesc(folder);
+          el.detailDateText.textContent = t('createdAtPrefix') + formatLocalizedDate(folder.createdAt);
+
+          el.renameBox.classList.add('hidden');
+          el.confirmDeleteGroup.classList.add('hidden');
+          el.triggerDeleteBtn.classList.remove('hidden');
+
+          renderFolderItems(folder);
+          el.folderDetailModal.classList.remove('hidden');
+        } catch (e) {}
+      }
+
+      function renderFolderItems(folder) {
+        try {
+          el.folderItemsList.innerHTML = '';
+          const items = folder.items || [];
+          if (items.length === 0) {
+            el.folderItemsList.innerHTML = `<p style="text-align:center;color:var(--text-muted);font-size:0.88rem;padding:18px 0;">${escapeHTML(t('noItemsInFolder'))}</p>`;
+            return;
+          }
+
+          items.forEach(item => {
+            const row = document.createElement('div');
+            row.className = 'folder-item-row';
+            row.innerHTML = `
+              <button type="button" class="folder-item-toggle">
+                <span class="check-circle ${item.done ? 'checked' : ''}">
+                  ${item.done ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+                </span>
+                <span class="${item.done ? 'item-done-text' : ''}">${escapeHTML(getLocalizedItemText(item))}</span>
+              </button>
+              <button type="button" class="icon-action-btn delete owner-only" title="Delete">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                  <path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+              </button>
+            `;
+
+            row.querySelector('.folder-item-toggle').addEventListener('click', () => {
+              if (!requireOwner()) return;
+              item.done = !item.done;
+              saveFolders();
+              renderFolderItems(folder);
+            });
+
+            const delItemBtn = row.querySelector('.delete');
+            if (delItemBtn) {
+              delItemBtn.addEventListener('click', () => {
+                if (!requireOwner()) return;
+                folder.items = folder.items.filter(i => i.id !== item.id);
+                saveFolders();
+                renderFolderItems(folder);
+                renderFolders();
+              });
+            }
+
+            el.folderItemsList.appendChild(row);
+          });
+        } catch (e) {}
+      }
+
+      // ======================================================================
+      // PHOTOS FOLDER ("مجلد الصور") RENDERING & ACTIONS
+      // ======================================================================
+      function renderPhotos() {
+        try {
+          updateMasterBadges();
+          const q = photoSearchQuery.trim().toLowerCase();
+          if (el.clearPhotoSearchBtn) {
+            el.clearPhotoSearchBtn.classList.toggle('hidden', q.length === 0);
+          }
+
+          const list = photos.filter(p => (p.name || '').toLowerCase().includes(q));
+          el.photosGrid.innerHTML = '';
+
+          if (list.length === 0) {
+            el.photosGrid.classList.add('hidden');
+            el.emptyPhotosState.classList.remove('hidden');
+            if (q && photos.length > 0) {
+              el.emptyPhotosTitle.textContent = t('emptyPhotosSearchTitle')(photoSearchQuery);
+              el.emptyPhotosDesc.textContent = t('emptyPhotosSearchDesc');
+            } else {
+              el.emptyPhotosTitle.textContent = t('emptyPhotosTitle');
+              el.emptyPhotosDesc.textContent = isOwnerMode
+                ? t('emptyPhotosDescOwner')
+                : t('emptyPhotosDescVisitor');
+            }
+            return;
+          }
+
+          el.emptyPhotosState.classList.add('hidden');
+          el.photosGrid.classList.remove('hidden');
+
+          list.forEach(photo => {
+            const card = document.createElement('div');
+            card.className = 'photo-item-card';
+            card.innerHTML = `
+              <div class="photo-thumb-wrap">
+                <img src="${photo.imageUrl}" alt="${escapeHTML(photo.name)}" />
+                <span class="zoom-badge">${escapeHTML(t('zoomBadge'))}</span>
+              </div>
+              <div class="photo-card-body">
+                <p class="photo-caption-title">${escapeHTML(photo.name)}</p>
+                <div class="photo-card-footer">
+                  <span class="photo-date-tag">${escapeHTML(formatLocalizedDate(photo.createdAt))}</span>
+                  <div class="photo-card-btns owner-only">
+                    <button type="button" class="icon-action-btn edit-photo-btn">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+                      </svg>
+                    </button>
+                    <button type="button" class="icon-action-btn delete delete-photo-btn">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            `;
+
+            card.querySelector('.photo-thumb-wrap').addEventListener('click', () => {
+              el.lightboxTitle.textContent = photo.name;
+              el.lightboxImage.src = photo.imageUrl;
+              el.imageLightboxModal.classList.remove('hidden');
+            });
+
+            const editPhotoBtn = card.querySelector('.edit-photo-btn');
+            if (editPhotoBtn) {
+              editPhotoBtn.addEventListener('click', () => {
+                if (!requireOwner()) return;
+                openPhotoModal(photo);
+              });
+            }
+
+            const deletePhotoBtn = card.querySelector('.delete-photo-btn');
+            if (deletePhotoBtn) {
+              deletePhotoBtn.addEventListener('click', () => {
+                if (!requireOwner()) return;
+                photos = photos.filter(p => p.id !== photo.id);
+                savePhotos();
+                renderPhotos();
+                showToast(t('toastPhotoDeleted'));
+              });
+            }
+
+            el.photosGrid.appendChild(card);
+          });
+        } catch (e) {}
+      }
+
+      function openPhotoModal(photoToEdit) {
+        if (!requireOwner()) return;
+        try {
+          editingPhotoId = photoToEdit ? photoToEdit.id : null;
+          pendingGalleryPhotos = [];
+          el.galleryPhotoFileInput.value = '';
+
+          if (photoToEdit) {
+            el.photoModalHeading.textContent = t('editPhotoHeading');
+            el.photoSubmitBtn.textContent = t('saveNewNameBtn');
+            el.photoUploadSection.classList.add('hidden');
+            el.galleryPhotoNameInput.value = photoToEdit.name || '';
+          } else {
+            el.photoModalHeading.textContent = t('addPhotoHeading');
+            el.photoSubmitBtn.textContent = t('savePhotoBtn');
+            el.photoUploadSection.classList.remove('hidden');
+            el.galleryPhotoNameInput.value = '';
+            el.galleryPhotoPreviewBox.classList.add('hidden');
+            el.triggerGalleryPhotoBtn.classList.remove('hidden');
+            el.multiPhotosCountTag.classList.add('hidden');
+          }
+
+          el.photoModal.classList.remove('hidden');
+          if (photoToEdit) {
+            setTimeout(() => el.galleryPhotoNameInput.focus(), 50);
+          }
+        } catch (e) {}
+      }
+
+      // ======================================================================
+      // ARTICLES SECTION RENDERING & ACTIONS
+      // ======================================================================
+      function clearTickerTimers() {
+        tickerTimers.forEach(id => clearTimeout(id));
+        tickerTimers = [];
+      }
+
+      function startInPlaceTitleTicker(textSpan, fullTitle) {
+        let index = 0;
+        let isDeleting = false;
+
+        function tick() {
+          if (!document.body.contains(textSpan)) return;
+
+          if (!isDeleting) {
+            index++;
+            textSpan.textContent = fullTitle.slice(0, index);
+            if (index >= fullTitle.length) {
+              isDeleting = true;
+              tickerTimers.push(setTimeout(tick, 1800));
+            } else {
+              tickerTimers.push(setTimeout(tick, 55));
+            }
+          } else {
+            index--;
+            textSpan.textContent = fullTitle.slice(0, index);
+            if (index <= 0) {
+              isDeleting = false;
+              tickerTimers.push(setTimeout(tick, 450));
+            } else {
+              tickerTimers.push(setTimeout(tick, 32));
+            }
+          }
+        }
+
+        textSpan.textContent = '';
+        tickerTimers.push(setTimeout(tick, 180));
+      }
+
+      function getShortPreview(text) {
+        const clean = (text || '').trim();
+        if (!clean) return { shortText: '', hasMore: false };
+
+        const firstLineBreak = clean.indexOf('\n');
+        let cut = clean;
+        let hasMore = false;
+
+        if (firstLineBreak > 0 && firstLineBreak < PREVIEW_LIMIT) {
+          cut = clean.slice(0, firstLineBreak).trim();
+          hasMore = true;
+        } else if (clean.length > PREVIEW_LIMIT) {
+          cut = clean.slice(0, PREVIEW_LIMIT).trim();
+          const lastSpace = cut.lastIndexOf(' ');
+          if (lastSpace > 45) cut = cut.slice(0, lastSpace);
+          hasMore = true;
+        }
+
+        return {
+          shortText: hasMore ? cut + '...' : clean,
+          hasMore: hasMore
+        };
+      }
+
+      function renderArticles() {
+        try {
+          clearTickerTimers();
+          el.articlesContainer.innerHTML = '';
+
+          const q = articleSearchQuery.trim().toLowerCase();
+          if (el.clearArticleSearchBtn) {
+            el.clearArticleSearchBtn.classList.toggle('hidden', q.length === 0);
+          }
+
+          const filteredArticles = articles.filter(art =>
+            (art.title || '').toLowerCase().includes(q) ||
+            (art.titleEn && art.titleEn.toLowerCase().includes(q)) ||
+            (art.text && art.text.toLowerCase().includes(q)) ||
+            (art.textEn && art.textEn.toLowerCase().includes(q))
+          );
+
+          if (el.articlesCountBadge) {
+            el.articlesCountBadge.textContent = q
+              ? t('articlesSearchCount')(filteredArticles.length, articles.length)
+              : t('articlesCount')(articles.length);
+          }
+
+          if (articles.length === 0) {
+            el.articlesContainer.innerHTML = `
+              <div class="empty-box empty-box-full">
+                <p style="font-size:1.1rem;margin-bottom:8px;">${escapeHTML(t('emptyArticlesTitle'))}</p>
+                <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:16px;">${escapeHTML(isOwnerMode ? t('emptyArticlesDescOwner') : t('emptyArticlesDescVisitor'))}</p>
+                <button id="emptyAddArticleBtn" type="button" class="btn-primary-gold owner-only">${escapeHTML(t('emptyAddArticleBtn'))}</button>
+              </div>
+            `;
+            const btn = document.getElementById('emptyAddArticleBtn');
+            if (btn) btn.addEventListener('click', () => openArticleModal(null));
+            return;
+          }
+
+          if (filteredArticles.length === 0) {
+            el.articlesContainer.innerHTML = `
+              <div class="empty-box empty-box-full">
+                <p style="font-size:1.1rem;margin-bottom:8px;">${escapeHTML(t('emptyArticlesSearchTitle')(articleSearchQuery))}</p>
+                <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:16px;">${escapeHTML(t('emptyArticlesSearchDesc'))}</p>
+                <button id="resetArticleSearchEmptyBtn" type="button" class="btn-primary-gold">${escapeHTML(t('showAllArticlesBtn'))}</button>
+              </div>
+            `;
+            const resetBtn = document.getElementById('resetArticleSearchEmptyBtn');
+            if (resetBtn) {
+              resetBtn.addEventListener('click', () => {
+                articleSearchQuery = '';
+                el.searchArticleInput.value = '';
+                renderArticles();
+              });
+            }
+            return;
+          }
+
+          filteredArticles.forEach(art => {
+            const isExpanded = expandedArticleIds.has(art.id);
+            const displayTitle = getLocalizedArticleTitle(art);
+            const rawText = getLocalizedArticleText(art).trim();
+            const previewInfo = getShortPreview(rawText);
+
+            const card = document.createElement('article');
+            card.className = 'article-card' + (isExpanded ? ' is-expanded' : '');
+
+            const metaHTML = `
+              <div class="article-meta-bar">
+                <span class="article-date-pill">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                  </svg>
+                  <span>${escapeHTML(formatLocalizedDate(art.date))}</span>
+                </span>
+
+                <div class="article-actions">
+                  <button type="button" class="icon-action-btn edit-art-btn owner-only">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+                    </svg>
+                  </button>
+                  <button type="button" class="icon-action-btn copy-art-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                    </svg>
+                  </button>
+                  <button type="button" class="icon-action-btn delete delete-art-btn owner-only">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            `;
+
+            const titleHTML = isExpanded
+              ? `<h3 class="article-title static-expanded">${escapeHTML(displayTitle)}</h3>`
+              : `<h3 class="article-title" aria-label="${escapeHTML(displayTitle)}"><span class="ticker-text"></span><span class="ticker-caret" aria-hidden="true"></span></h3>`;
+
+            let bodyHTML = '';
+            if (rawText) {
+              const displayedText = isExpanded ? rawText : previewInfo.shortText;
+              bodyHTML = `<p class="article-body-text">${escapeHTML(displayedText)}</p>`;
+
+              if (previewInfo.hasMore) {
+                bodyHTML += `
+                  <div class="read-more-wrap">
+                    <button type="button" class="btn-read-more ${isExpanded ? 'expanded' : ''}">
+                      <span>${escapeHTML(isExpanded ? t('readLess') : t('readMore'))}</span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                      </svg>
+                    </button>
+                  </div>
+                `;
+              }
+            }
+
+            let imageHTML = '';
+            if (art.imageUrl) {
+              imageHTML = `
+                <div class="article-image-box">
+                  <img src="${art.imageUrl}" alt="${escapeHTML(displayTitle)}" />
+                  <span class="zoom-badge">${escapeHTML(t('zoomPhotoBadge'))}</span>
+                </div>
+              `;
+            }
+
+            card.innerHTML = `<div>${metaHTML}${titleHTML}${bodyHTML}</div>${imageHTML}`;
+
+            if (!isExpanded) {
+              const spanEl = card.querySelector('.ticker-text');
+              if (spanEl) startInPlaceTitleTicker(spanEl, displayTitle);
+            }
+
+            const toggleBtn = card.querySelector('.btn-read-more');
+            if (toggleBtn) {
+              toggleBtn.addEventListener('click', () => {
+                const opening = !expandedArticleIds.has(art.id);
+                if (opening) {
+                  expandedArticleIds.add(art.id);
+                } else {
+                  expandedArticleIds.delete(art.id);
+                }
+                renderArticles();
+                if (opening) {
+                  const expandedEl = el.articlesContainer.querySelector('.article-card.is-expanded');
+                  if (expandedEl) {
+                    expandedEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                  }
+                }
+              });
+            }
+
+            const imgBox = card.querySelector('.article-image-box');
+            if (imgBox && art.imageUrl) {
+              imgBox.addEventListener('click', () => {
+                el.lightboxTitle.textContent = displayTitle;
+                el.lightboxImage.src = art.imageUrl;
+                el.imageLightboxModal.classList.remove('hidden');
+              });
+            }
+
+            const editArtBtn = card.querySelector('.edit-art-btn');
+            if (editArtBtn) {
+              editArtBtn.addEventListener('click', () => {
+                if (!requireOwner()) return;
+                openArticleModal(art);
+              });
+            }
+
+            card.querySelector('.copy-art-btn').addEventListener('click', () => {
+              const fullCopy = rawText ? `${displayTitle}\n\n${rawText}` : displayTitle;
+              copyToClipboard(fullCopy);
+            });
+
+            const deleteArtBtn = card.querySelector('.delete-art-btn');
+            if (deleteArtBtn) {
+              deleteArtBtn.addEventListener('click', () => {
+                if (!requireOwner()) return;
+                articles = articles.filter(a => a.id !== art.id);
+                expandedArticleIds.delete(art.id);
+                saveArticles();
+                renderArticles();
+                showToast(t('toastArticleDeleted'));
+              });
+            }
+
+            el.articlesContainer.appendChild(card);
+          });
+        } catch (e) {}
+      }
+
+      function updateArticlePreview(imageDataUrl) {
+        pendingArticleImage = imageDataUrl || '';
+        if (pendingArticleImage) {
+          el.articleImagePreviewImg.src = pendingArticleImage;
+          el.articleImagePreviewBox.classList.remove('hidden');
+          el.triggerArticleImageBtn.classList.add('hidden');
+        } else {
+          el.articleImagePreviewImg.src = '';
+          el.articleImagePreviewBox.classList.add('hidden');
+          el.triggerArticleImageBtn.classList.remove('hidden');
+          el.articleImageFileInput.value = '';
+        }
+      }
+
+      function openArticleModal(articleToEdit) {
+        if (!requireOwner()) return;
+        try {
+          editingArticleId = articleToEdit ? articleToEdit.id : null;
+          if (articleToEdit) {
+            el.articleModalHeading.textContent = t('editArticleHeading');
+            el.articleSubmitBtn.textContent = t('saveEditsBtn');
+            el.articleTitleInput.value = articleToEdit.title || '';
+            el.articleTextInput.value = articleToEdit.text || '';
+            updateArticlePreview(articleToEdit.imageUrl || '');
+          } else {
+            el.articleModalHeading.textContent = t('addArticleHeading');
+            el.articleSubmitBtn.textContent = t('publishArticleBtn');
+            el.articleTitleInput.value = '';
+            el.articleTextInput.value = '';
+            updateArticlePreview('');
+          }
+          el.articleModal.classList.remove('hidden');
+          setTimeout(() => el.articleTitleInput.focus(), 50);
+        } catch (e) {}
+      }
+
+      function compressImageFile(file, callback) {
+        try {
+          const reader = new FileReader();
+          reader.onload = function (ev) {
+            const img = new Image();
+            img.onload = function () {
+              const maxDim = 920;
+              let w = img.width;
+              let h = img.height;
+              if (w > maxDim || h > maxDim) {
+                if (w > h) {
+                  h = Math.round((h * maxDim) / w);
+                  w = maxDim;
+                } else {
+                  w = Math.round((w * maxDim) / h);
+                  h = maxDim;
+                }
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, w, h);
+              callback(canvas.toDataURL('image/jpeg', 0.8));
+            };
+            img.onerror = function () { callback(ev.target.result); };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        } catch (e) {}
+      }
+
+      // ======================================================================
+      // UTILITIES (TOAST, CLIPBOARD, ESCAPE)
+      // ======================================================================
+      let toastTimer = null;
+      function showToast(msg) {
+        try {
+          el.toastMessage.textContent = msg;
+          el.toastBanner.classList.add('show');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => {
+            el.toastBanner.classList.remove('show');
+          }, 2600);
+        } catch (e) {}
+      }
+
+      function copyToClipboard(text) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(t('toastCopied'));
+        } catch (e) {
+          showToast(t('toastCopyFail'));
+        }
+      }
+
+      function escapeHTML(str) {
+        const d = document.createElement('div');
+        d.textContent = str == null ? '' : String(str);
+        return d.innerHTML;
+      }
+
+      // ======================================================================
+      // SINGLE CLEAN EVENT BINDING
+      // ======================================================================
+      function bindEvents() {
+        // Language Switcher Button (عربي ⇄ English)
+        el.langToggleBtn.addEventListener('click', () => {
+          applyLanguage(currentLang === 'ar' ? 'en' : 'ar');
+        });
+
+        // Secret 5-Tap Trigger on "محمد بسام" / "Mohammed Bassam" in Header
+        el.secretOwnerTrigger.addEventListener('click', () => {
+          if (isOwnerMode) return;
+          secretTapCount++;
+          clearTimeout(secretTapTimer);
+          if (secretTapCount >= 5) {
+            secretTapCount = 0;
+            openSecretLoginPrompt();
+          } else {
+            secretTapTimer = setTimeout(() => {
+              secretTapCount = 0;
+            }, 1600);
+          }
+        });
+
+        // Owner Logout & PIN Management
+        el.logoutOwnerBtn.addEventListener('click', () => {
+          setOwnerMode(false, true);
+        });
+
+        el.closeOwnerLoginBtn.addEventListener('click', () => el.ownerLoginModal.classList.add('hidden'));
+        el.cancelOwnerLoginBtn.addEventListener('click', () => el.ownerLoginModal.classList.add('hidden'));
+        el.ownerLoginModal.addEventListener('click', (e) => {
+          if (e.target === el.ownerLoginModal) el.ownerLoginModal.classList.add('hidden');
+        });
+
+        el.ownerLoginForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const entered = el.ownerPinInput.value.trim();
+          if (entered === getOwnerPin()) {
+            el.ownerLoginModal.classList.add('hidden');
+            el.ownerPinError.classList.add('hidden');
+            setOwnerMode(true, true);
+          } else {
+            el.ownerPinError.classList.remove('hidden');
+            el.ownerPinInput.select();
+          }
+        });
+
+        el.openChangePinBtn.addEventListener('click', () => {
+          if (!requireOwner()) return;
+          el.currentPinInput.value = '';
+          el.newPinInput.value = '';
+          el.changePinError.classList.add('hidden');
+          el.changePinModal.classList.remove('hidden');
+          setTimeout(() => el.currentPinInput.focus(), 50);
+        });
+
+        el.closeChangePinBtn.addEventListener('click', () => el.changePinModal.classList.add('hidden'));
+        el.cancelChangePinBtn.addEventListener('click', () => el.changePinModal.classList.add('hidden'));
+        el.changePinModal.addEventListener('click', (e) => {
+          if (e.target === el.changePinModal) el.changePinModal.classList.add('hidden');
+        });
+
+        el.changePinForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (!requireOwner()) return;
+          const current = el.currentPinInput.value.trim();
+          const nextPin = el.newPinInput.value.trim();
+
+          if (current !== getOwnerPin()) {
+            el.changePinError.textContent = t('errCurrentPinWrong');
+            el.changePinError.classList.remove('hidden');
+            return;
+          }
+          if (nextPin.length < 4) {
+            el.changePinError.textContent = t('errNewPinShort');
+            el.changePinError.classList.remove('hidden');
+            return;
+          }
+
+          safeSetStorage(STORAGE_KEYS.OWNER_PIN, nextPin);
+          el.changePinModal.classList.add('hidden');
+          showToast(t('toastPinChanged'));
+        });
+
+        // Theme Switcher
+        el.themeToggleBtn.addEventListener('click', () => {
+          const isDark = document.documentElement.classList.contains('dark');
+          applyTheme(isDark ? 'light' : 'dark');
+        });
+
+        // Master Folder ("مجلد الحفظ") Navigation
+        el.openMasterFolderCard.addEventListener('click', () => {
+          el.masterFolderView.classList.add('hidden');
+          el.insidePhotosView.classList.add('hidden');
+          el.insideMasterView.classList.remove('hidden');
+          renderFolders();
+        });
+        el.openMasterFolderCard.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            el.openMasterFolderCard.click();
+          }
+        });
+        el.backToMasterBtn.addEventListener('click', () => {
+          searchQuery = '';
+          el.searchFolderInput.value = '';
+          el.insideMasterView.classList.add('hidden');
+          el.masterFolderView.classList.remove('hidden');
+          updateMasterBadges();
+        });
+
+        // Photos Folder ("مجلد الصور") Navigation
+        el.openPhotosFolderCard.addEventListener('click', () => {
+          el.masterFolderView.classList.add('hidden');
+          el.insideMasterView.classList.add('hidden');
+          el.insidePhotosView.classList.remove('hidden');
+          renderPhotos();
+        });
+        el.openPhotosFolderCard.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            el.openPhotosFolderCard.click();
+          }
+        });
+        el.backFromPhotosBtn.addEventListener('click', () => {
+          photoSearchQuery = '';
+          el.searchPhotoInput.value = '';
+          el.insidePhotosView.classList.add('hidden');
+          el.masterFolderView.classList.remove('hidden');
+          updateMasterBadges();
+        });
+
+        // Search Photos
+        el.searchPhotoInput.addEventListener('input', (e) => {
+          photoSearchQuery = e.target.value;
+          renderPhotos();
+        });
+        el.clearPhotoSearchBtn.addEventListener('click', () => {
+          photoSearchQuery = '';
+          el.searchPhotoInput.value = '';
+          renderPhotos();
+          el.searchPhotoInput.focus();
+        });
+
+        // Photo Modal Events
+        el.openAddPhotoModalBtn.addEventListener('click', () => openPhotoModal(null));
+        el.emptyAddPhotoBtn.addEventListener('click', () => openPhotoModal(null));
+        el.closePhotoModalBtn.addEventListener('click', () => el.photoModal.classList.add('hidden'));
+        el.cancelPhotoBtn.addEventListener('click', () => el.photoModal.classList.add('hidden'));
+        el.photoModal.addEventListener('click', (e) => {
+          if (e.target === el.photoModal) el.photoModal.classList.add('hidden');
+        });
+
+        el.triggerGalleryPhotoBtn.addEventListener('click', () => el.galleryPhotoFileInput.click());
+        el.changeGalleryPhotoBtn.addEventListener('click', () => el.galleryPhotoFileInput.click());
+
+        el.galleryPhotoFileInput.addEventListener('change', (e) => {
+          const files = Array.from(e.target.files || []);
+          if (files.length === 0) return;
+
+          pendingGalleryPhotos = [];
+          let loaded = 0;
+
+          files.forEach((file, idx) => {
+            compressImageFile(file, (compressedUrl) => {
+              const baseName = file.name.replace(/\.[^/.]+$/, '').trim() || `Photo ${idx + 1}`;
+              pendingGalleryPhotos.push({ imageUrl: compressedUrl, defaultName: baseName });
+              loaded++;
+
+              if (loaded === files.length) {
+                el.galleryPhotoPreviewImg.src = pendingGalleryPhotos[0].imageUrl;
+                el.galleryPhotoPreviewBox.classList.remove('hidden');
+                el.triggerGalleryPhotoBtn.classList.add('hidden');
+
+                if (pendingGalleryPhotos.length > 1) {
+                  el.multiPhotosCountTag.textContent = t('multiPhotosTag')(pendingGalleryPhotos.length);
+                  el.multiPhotosCountTag.classList.remove('hidden');
+                } else {
+                  el.multiPhotosCountTag.classList.add('hidden');
+                }
+
+                if (!el.galleryPhotoNameInput.value.trim()) {
+                  el.galleryPhotoNameInput.value = pendingGalleryPhotos[0].defaultName;
+                }
+                el.galleryPhotoNameInput.focus();
+              }
+            });
+          });
+        });
+
+        el.photoForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (!requireOwner()) return;
+          const caption = el.galleryPhotoNameInput.value.trim();
+          if (!caption) return;
+
+          if (editingPhotoId) {
+            const target = photos.find(p => p.id === editingPhotoId);
+            if (target) target.name = caption;
+            savePhotos();
+            renderPhotos();
+            el.photoModal.classList.add('hidden');
+            showToast(t('toastPhotoRenamed'));
+            return;
+          }
+
+          if (pendingGalleryPhotos.length === 0) {
+            showToast(t('toastSelectPhotoFirst'));
+            return;
+          }
+
+          const dateStr = new Date().toLocaleDateString(currentLang === 'en' ? 'en-US' : 'ar-EG');
+          pendingGalleryPhotos.slice().reverse().forEach((item, idx) => {
+            const finalName = pendingGalleryPhotos.length === 1
+              ? caption
+              : `${caption} (${pendingGalleryPhotos.length - idx})`;
+            photos.unshift({
+              id: 'pic-' + Date.now() + '-' + idx,
+              name: finalName,
+              imageUrl: item.imageUrl,
+              createdAt: dateStr
+            });
+          });
+
+          savePhotos();
+          renderPhotos();
+          el.photoModal.classList.add('hidden');
+          showToast(pendingGalleryPhotos.length > 1 ? t('toastPhotosSaved')(pendingGalleryPhotos.length) : t('toastPhotoSaved'));
+        });
+
+        // Search Folders
+        el.searchFolderInput.addEventListener('input', (e) => {
+          searchQuery = e.target.value;
+          renderFolders();
+        });
+        el.clearFolderSearchBtn.addEventListener('click', () => {
+          searchQuery = '';
+          el.searchFolderInput.value = '';
+          renderFolders();
+          el.searchFolderInput.focus();
+        });
+
+        // Search Articles
+        el.searchArticleInput.addEventListener('input', (e) => {
+          articleSearchQuery = e.target.value;
+          renderArticles();
+        });
+        el.clearArticleSearchBtn.addEventListener('click', () => {
+          articleSearchQuery = '';
+          el.searchArticleInput.value = '';
+          renderArticles();
+          el.searchArticleInput.focus();
+        });
+
+        // Create Folder Modal
+        function openCreateModal() {
+          if (!requireOwner()) return;
+          el.folderNameInput.value = '';
+          el.folderDescInput.value = '';
+          selectedColorId = 'royal-gold';
+          renderColorPicker();
+          el.createFolderModal.classList.remove('hidden');
+          setTimeout(() => el.folderNameInput.focus(), 50);
+        }
+        function closeCreateModal() {
+          el.createFolderModal.classList.add('hidden');
+        }
+        el.openCreateModalBtn.addEventListener('click', openCreateModal);
+        el.emptyCreateBtn.addEventListener('click', openCreateModal);
+        el.closeCreateModalBtn.addEventListener('click', closeCreateModal);
+        el.cancelCreateBtn.addEventListener('click', closeCreateModal);
+        el.createFolderModal.addEventListener('click', (e) => {
+          if (e.target === el.createFolderModal) closeCreateModal();
+        });
+
+        el.createFolderForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (!requireOwner()) return;
+          const name = el.folderNameInput.value.trim();
+          if (!name) return;
+          const desc = el.folderDescInput.value.trim();
+          folders.unshift({
+            id: 'fld-' + Date.now(),
+            name: name,
+            nameEn: name,
+            description: desc,
+            descriptionEn: desc,
+            colorId: selectedColorId,
+            createdAt: new Date().toLocaleDateString(currentLang === 'en' ? 'en-US' : 'ar-EG'),
+            items: []
+          });
+          saveFolders();
+          renderFolders();
+          closeCreateModal();
+          showToast(t('toastFolderCreated'));
+        });
+
+        // Folder Detail Modal
+        el.closeDetailModalBtn.addEventListener('click', () => {
+          el.folderDetailModal.classList.add('hidden');
+          activeFolderId = null;
+        });
+        el.folderDetailModal.addEventListener('click', (e) => {
+          if (e.target === el.folderDetailModal) {
+            el.folderDetailModal.classList.add('hidden');
+            activeFolderId = null;
+          }
+        });
+
+        el.addItemForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (!requireOwner()) return;
+          const txt = el.newItemInput.value.trim();
+          if (!txt || !activeFolderId) return;
+          const folder = folders.find(f => f.id === activeFolderId);
+          if (folder) {
+            folder.items = folder.items || [];
+            folder.items.unshift({ id: 'itm-' + Date.now(), text: txt, textEn: txt, done: false });
+            el.newItemInput.value = '';
+            saveFolders();
+            renderFolderItems(folder);
+            renderFolders();
+          }
+        });
+
+        el.renameFolderBtn.addEventListener('click', () => {
+          if (!requireOwner()) return;
+          const folder = folders.find(f => f.id === activeFolderId);
+          if (!folder) return;
+          el.renameInput.value = getLocalizedFolderTitle(folder);
+          el.renameBox.classList.remove('hidden');
+          el.renameInput.focus();
+        });
+        el.cancelRenameBtn.addEventListener('click', () => el.renameBox.classList.add('hidden'));
+        el.saveRenameBtn.addEventListener('click', () => {
+          if (!requireOwner()) return;
+          const newName = el.renameInput.value.trim();
+          if (!newName || !activeFolderId) return;
+          const folder = folders.find(f => f.id === activeFolderId);
+          if (folder) {
+            folder.name = newName;
+            folder.nameEn = newName;
+            el.detailFolderTitle.textContent = newName;
+            saveFolders();
+            renderFolders();
+            el.renameBox.classList.add('hidden');
+            showToast(t('toastFolderRenamed'));
+          }
+        });
+
+        el.triggerDeleteBtn.addEventListener('click', () => {
+          if (!requireOwner()) return;
+          el.triggerDeleteBtn.classList.add('hidden');
+          el.confirmDeleteGroup.classList.remove('hidden');
+        });
+        el.cancelDeleteBtn.addEventListener('click', () => {
+          el.confirmDeleteGroup.classList.add('hidden');
+          el.triggerDeleteBtn.classList.remove('hidden');
+        });
+        el.confirmDeleteBtn.addEventListener('click', () => {
+          if (!requireOwner()) return;
+          if (!activeFolderId) return;
+          folders = folders.filter(f => f.id !== activeFolderId);
+          saveFolders();
+          renderFolders();
+          el.folderDetailModal.classList.add('hidden');
+          activeFolderId = null;
+          showToast(t('toastFolderDeleted'));
+        });
+
+        // Article Modal Events
+        el.openAddArticleBtn.addEventListener('click', () => openArticleModal(null));
+        el.closeArticleModalBtn.addEventListener('click', () => el.articleModal.classList.add('hidden'));
+        el.cancelArticleBtn.addEventListener('click', () => el.articleModal.classList.add('hidden'));
+        el.articleModal.addEventListener('click', (e) => {
+          if (e.target === el.articleModal) el.articleModal.classList.add('hidden');
+        });
+
+        el.triggerArticleImageBtn.addEventListener('click', () => el.articleImageFileInput.click());
+        el.changeArticleImageBtn.addEventListener('click', () => el.articleImageFileInput.click());
+        el.removeArticleImageBtn.addEventListener('click', () => updateArticlePreview(''));
+
+        el.articleImageFileInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          compressImageFile(file, (compressedUrl) => {
+            updateArticlePreview(compressedUrl);
+          });
+        });
+
+        el.articleForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (!requireOwner()) return;
+          const title = el.articleTitleInput.value.trim();
+          if (!title) return;
+          const text = el.articleTextInput.value.trim();
+
+          if (editingArticleId) {
+            const existing = articles.find(a => a.id === editingArticleId);
+            if (existing) {
+              existing.title = title;
+              existing.titleEn = title;
+              existing.text = text;
+              existing.textEn = text;
+              existing.imageUrl = pendingArticleImage;
+            }
+            showToast(t('toastArticleUpdated'));
+          } else {
+            articles.unshift({
+              id: 'art-' + Date.now(),
+              title: title,
+              titleEn: title,
+              date: new Date().toLocaleDateString(currentLang === 'en' ? 'en-US' : 'ar-EG'),
+              text: text,
+              textEn: text,
+              imageUrl: pendingArticleImage
+            });
+            showToast(t('toastArticlePublished'));
+          }
+
+          saveArticles();
+          renderArticles();
+          el.articleModal.classList.add('hidden');
+        });
+
+        // Lightbox Events
+        el.closeLightboxBtn.addEventListener('click', () => el.imageLightboxModal.classList.add('hidden'));
+        el.imageLightboxModal.addEventListener('click', (e) => {
+          if (e.target === el.imageLightboxModal) el.imageLightboxModal.classList.add('hidden');
+        });
+
+        // Escape Key Closes All Modals
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            el.createFolderModal.classList.add('hidden');
+            el.folderDetailModal.classList.add('hidden');
+            el.articleModal.classList.add('hidden');
+            el.imageLightboxModal.classList.add('hidden');
+            el.photoModal.classList.add('hidden');
+            el.ownerLoginModal.classList.add('hidden');
+            el.changePinModal.classList.add('hidden');
+          }
+        });
+      }
+
+      // Initialize App Safely
+      function init() {
+        try {
+          initTheme();
+          loadData();
+          initLanguage();
+          initOwnerAccess();
+          bindEvents();
+          startHeroPenAnimation();
+        } catch (e) {}
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
